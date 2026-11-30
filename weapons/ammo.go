@@ -22,9 +22,9 @@ const (
 	AmmoSubsonic     AmmoType = "subsonic"
 	AmmoIncendiary   AmmoType = "incendiary"
 
-	AmmoSpitzer   AmmoType = "spitzer"
-	AmmoExplosive AmmoType = "explosive"
-	AmmoShredder  AmmoType = "shredder"
+	AmmoSpitzer   AmmoType = "spitzer"   // nolint:errcheck
+	AmmoExplosive AmmoType = "explosive" // nolint:errcheck
+	AmmoShredder  AmmoType = "shredder"  // nolint:errcheck
 
 	AmmoDragonBreath AmmoType = "dragon_breath"
 	AmmoSlug         AmmoType = "slug"
@@ -34,8 +34,8 @@ const (
 
 	AmmoShotBolt       AmmoType = "shot_bolt"
 	AmmoSteelBolt      AmmoType = "steel_bolt"
-	AmmoExplosiveBolt  AmmoType = "explosive_bolt"
 	AmmoIncendiaryBolt AmmoType = "incendiary_bolt"
+	AmmoExplosiveBolt  AmmoType = "explosive_bolt" // nolint:errcheck
 
 	AmmoDragonBreathCharge AmmoType = "dragon_breath_charge"
 	AmmoHarpoon            AmmoType = "harpoon"
