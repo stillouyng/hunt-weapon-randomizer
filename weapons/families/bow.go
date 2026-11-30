@@ -14,6 +14,7 @@ func NewBowFamily() weapons.GunFamily {
 				weapons.AmmoRegular,
 				weapons.AmmoConcertinaArrow,
 				weapons.AmmoPoisonArrow,
+				// weapons.AmmoFragArrow,
 			},
 		},
 	}

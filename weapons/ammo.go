@@ -44,6 +44,7 @@ const (
 
 	AmmoConcertinaArrow AmmoType = "concertina_arrow"
 	AmmoPoisonArrow     AmmoType = "poison_arrow"
+	AmmoFragArrow       AmmoType = "frag_arrow" // nolint:unused
 
 	AmmoChaosBolt  AmmoType = "chaos_bolt"
 	AmmoChokeBolt  AmmoType = "choke_bolt"
