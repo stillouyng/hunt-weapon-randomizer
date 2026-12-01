@@ -26,7 +26,7 @@ func NewNewArmyFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "new_army_(dual)",
+				ID:    "new_army_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -36,7 +36,7 @@ func NewNewArmyFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "new_army_swift_(dual)",
+				ID:    "new_army_swift_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

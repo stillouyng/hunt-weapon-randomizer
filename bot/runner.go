@@ -33,6 +33,7 @@ func Run(ctx context.Context, token string, tr *i18n.Translator, catalog weapons
 	bh.Handle(h.Settings, th.CallbackDataEqual("menu:settings"))
 	bh.Handle(h.Menu, th.CallbackDataEqual("menu:main"))
 	bh.Handle(h.ChooseLang, th.CallbackDataEqual("settings:lang"))
+	bh.Handle(h.Back, th.CallbackDataEqual("settings:back"))
 
 	go func() {
 		<-ctx.Done()

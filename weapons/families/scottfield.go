@@ -28,7 +28,7 @@ func NewScottfieldFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "scottfield_(dual)",
+				ID:    "scottfield_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -38,7 +38,7 @@ func NewScottfieldFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "scottfield_brawler_(dual)",
+				ID:    "scottfield_brawler_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -48,7 +48,7 @@ func NewScottfieldFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "scottfield_spitfire_(dual)",
+				ID:    "scottfield_spitfire_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -63,7 +63,7 @@ func NewScottfieldFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "scottfield_swift_(dual)",
+				ID:    "scottfield_swift_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

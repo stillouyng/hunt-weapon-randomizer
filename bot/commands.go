@@ -72,6 +72,12 @@ func (h *Handlers) ChooseLang(ctx *th.Context, u telego.Update) error {
 	return h.edit(ctx, cq, h.tr.UI(h.lang(cq.From.ID), "choose_language"), langKeyboard(h.tr))
 }
 
+func (h *Handlers) Back(ctx *th.Context, u telego.Update) error {
+	cq := u.CallbackQuery
+	lang := h.lang(cq.From.ID)
+	return h.edit(ctx, cq, h.tr.UI(h.lang(cq.From.ID), "main_menu"), mainMenu(h.tr, lang))
+}
+
 func (h *Handlers) Random(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
 	lang := h.lang(cq.From.ID)

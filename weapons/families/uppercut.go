@@ -27,7 +27,7 @@ func NewUppercutFamily() weapons.GunFamily {
 				Slots: 2,
 			},
 			{
-				ID:    "uppercut_(dual)",
+				ID:    "uppercut_dual",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},

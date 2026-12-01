@@ -27,7 +27,7 @@ func NewLancasterFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "lancaster_(dual)",
+				ID:    "lancaster_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -37,7 +37,7 @@ func NewLancasterFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "lancaster_cleaver_(dual)",
+				ID:    "lancaster_cleaver_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

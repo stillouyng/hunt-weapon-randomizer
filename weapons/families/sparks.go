@@ -33,7 +33,7 @@ func NewSparksFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "sparks_pistol_(dual)",
+				ID:    "sparks_pistol_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -53,7 +53,7 @@ func NewSparksFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "sparks_pistol_silencer_(dual)",
+				ID:    "sparks_pistol_silencer_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

@@ -29,7 +29,7 @@ func NewPaxFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "pax_(dual)",
+				ID:    "pax_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -39,7 +39,7 @@ func NewPaxFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "pax_claw_(dual)",
+				ID:    "pax_claw_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -49,7 +49,7 @@ func NewPaxFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "pax_trueshot_(dual)",
+				ID:    "pax_trueshot_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

@@ -37,7 +37,7 @@ func NewLeMatFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "lemat_(dual)",
+				ID:    "lemat_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

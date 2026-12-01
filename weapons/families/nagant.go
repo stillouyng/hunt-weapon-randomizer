@@ -28,7 +28,7 @@ func NewNagantFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "nagant_m1895_(dual)",
+				ID:    "nagant_m1895_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -43,7 +43,7 @@ func NewNagantFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "nagant_m1895_silencer_(dual)",
+				ID:    "nagant_m1895_silencer_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

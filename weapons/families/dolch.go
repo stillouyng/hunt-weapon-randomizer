@@ -25,7 +25,7 @@ func NewDolchFamily() weapons.GunFamily {
 				Slots: 2,
 			},
 			{
-				ID:    "dolch_96_(dual)",
+				ID:    "dolch_96_dual",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
@@ -35,7 +35,7 @@ func NewDolchFamily() weapons.GunFamily {
 				Slots: 2,
 			},
 			{
-				ID:    "dolch_96_claw_(dual)",
+				ID:    "dolch_96_claw_dual",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
@@ -45,7 +45,7 @@ func NewDolchFamily() weapons.GunFamily {
 				Slots: 2,
 			},
 			{
-				ID:    "dolch_96_bullseye_(dual)",
+				ID:    "dolch_96_bullseye_dual",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},

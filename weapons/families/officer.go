@@ -27,7 +27,7 @@ func NewOfficerFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "officer_(dual)",
+				ID:    "officer_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -37,7 +37,7 @@ func NewOfficerFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "officer_brawler_(dual)",
+				ID:    "officer_brawler_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

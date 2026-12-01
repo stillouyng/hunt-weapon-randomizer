@@ -26,7 +26,7 @@ func NewConversionFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "conversion_(dual)",
+				ID:    "conversion_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -36,7 +36,7 @@ func NewConversionFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "conversion_chain_pistol_(dual)",
+				ID:    "conversion_chain_pistol_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
