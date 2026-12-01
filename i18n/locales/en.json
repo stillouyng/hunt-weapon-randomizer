@@ -1,4 +1,15 @@
 {
+  "name": "English",
+  "ui": {
+    "welcome": "Hi! Let's add some fun!",
+    "choose_language": "Alright, let's choose the language",
+    "language_button": "Language",
+    "settings_button": "Settings",
+    "back_button": "Back",
+    "random_button": "Let's roll!",
+    "primary": "Primary",
+    "secondary": "Secondary"
+  },
   "families": {
     "1865_carbine": "1865 Carbine",
     "1890_cavalry": "1890 Cavalry",
@@ -226,7 +237,7 @@
   },
   "ammo": {
     "class": {
-	  "shell": "Shell",
+      "shell": "Shell",
       "compact": "Compact",
       "medium": "Medium",
       "long": "Long",

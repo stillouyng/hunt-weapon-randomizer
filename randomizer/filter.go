@@ -1,6 +1,8 @@
 package randomizer
 
-import "hunt-showdown/weapons"
+import (
+	"hunt-showdown/weapons"
+)
 
 func FilterByAvailableSlots(c weapons.WeaponCatalog, maxSlots int) weapons.WeaponCatalog {
 	catalog := make([]weapons.GunFamily, 0, len(c.Families))

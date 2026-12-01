@@ -1,4 +1,4 @@
-package localization
+package i18n
 
 import (
 	"embed"
@@ -7,6 +7,7 @@ import (
 	"hunt-showdown/weapons"
 	"io/fs"
 	"path"
+	"sort"
 	"strings"
 )
 
@@ -66,14 +67,14 @@ func (t *Translator) ammoType(lang, id string) string {
 	return t.lookup(lang, func(l Locale) map[string]string { return l.Ammo.Type }, id)
 }
 
-func (t *Translator) gun(lang string, g weapons.GunPick) weapons.LocalizedGun {
-	out := weapons.LocalizedGun{
+func (t *Translator) gun(lang string, g weapons.GunPick) LocalizedGun {
+	out := LocalizedGun{
 		Family: t.family(lang, g.FamilyID),
 		Gun:    t.weapon(lang, g.GunID),
-		Ammo:   make([]weapons.LocalizedAmmo, 0, len(g.Ammo)),
+		Ammo:   make([]LocalizedAmmo, 0, len(g.Ammo)),
 	}
 	for _, a := range g.Ammo {
-		out.Ammo = append(out.Ammo, weapons.LocalizedAmmo{
+		out.Ammo = append(out.Ammo, LocalizedAmmo{
 			Class: t.ammoClass(lang, string(a.Class)),
 			Type:  t.ammoType(lang, string(a.Type)),
 		})
@@ -81,9 +82,28 @@ func (t *Translator) gun(lang string, g weapons.GunPick) weapons.LocalizedGun {
 	return out
 }
 
-func (t *Translator) Translate(l weapons.Loadout, lang string) weapons.LocalizedLoadout {
-	return weapons.LocalizedLoadout{
+func (t *Translator) UI(lang, key string) string {
+	return t.lookup(lang, func(l Locale) map[string]string { return l.UI }, key)
+}
+
+func (t *Translator) Translate(l weapons.Loadout, lang string) LocalizedLoadout {
+	return LocalizedLoadout{
 		Primary:   t.gun(lang, l.Primary),
 		Secondary: t.gun(lang, l.Secondary),
 	}
+}
+
+func (t *Translator) Has(lang string) bool { _, ok := t.locales[lang]; return ok }
+
+func (t *Translator) Default() string { return t.def }
+
+func (t *Translator) LangName(code string) string { return t.locales[code].Name }
+
+func (t *Translator) Languages() []string {
+	out := make([]string, 0, len(t.locales))
+	for lang := range t.locales {
+		out = append(out, lang)
+	}
+	sort.Strings(out)
+	return out
 }

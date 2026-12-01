@@ -3,13 +3,11 @@ package randomizer
 import (
 	"fmt"
 	"hunt-showdown/weapons"
-	"hunt-showdown/weapons/localization"
-	"log"
 	"math/rand"
 	"time"
 )
 
-func GenerateLoadout() weapons.LocalizedLoadout {
+func GenerateLoadout() weapons.Loadout {
 
 	const MaxSize int = 5
 
@@ -64,11 +62,5 @@ func GenerateLoadout() weapons.LocalizedLoadout {
 	fmt.Print("-----------------------------------\n")
 	fmt.Printf("Loadout is:\nPrimary Gun: %s, (Ammo: %s)\nSecondary Gun: %s, (Ammo: %s)\n", loadout.Primary.GunID, loadout.Primary.Ammo, loadout.Secondary.GunID, loadout.Secondary.Ammo)
 	fmt.Print("-----------------------------------\n")
-
-	tr, err := localization.New("en")
-	if err != nil {
-		log.Fatal(err)
-	}
-	view := tr.Translate(loadout, "ru")
-	return view
+	return loadout
 }

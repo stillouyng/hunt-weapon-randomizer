@@ -1,4 +1,12 @@
 {
+  "name": "Russian",
+  "ui": {
+    "welcome": "Привет! Делай делай делай!",
+    "choose_language": "Хорошо, выберите язык",
+    "language_button": "Выбор языка",
+    "settings_button": "Настройки",
+    "random_button": "Поехали!"
+  },
   "families": {
     "1865_carbine": "Карабин 1865",
     "1890_cavalry": "1890 Кавалерийская",
@@ -210,7 +218,7 @@
       "explosive": "Взрывчатые",
       "shredder": "Рвущие",
       "dragon_breath": "Дыхание дракона",
-      "slug": ":Жакан",
+      "slug": "Жакан",
       "penny_shot": "С монетами",
       "star_shell": "Осветительный",
       "flechette": "Флешетты",

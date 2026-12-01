@@ -36,20 +36,3 @@ type Loadout struct {
 	Primary   GunPick
 	Secondary GunPick
 }
-
-// Localization
-type LocalizedAmmo struct {
-	Class string
-	Type  string
-}
-
-type LocalizedGun struct {
-	Family string
-	Gun    string
-	Ammo   []LocalizedAmmo
-}
-
-type LocalizedLoadout struct {
-	Primary   LocalizedGun
-	Secondary LocalizedGun
-}
