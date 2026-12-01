@@ -20,35 +20,35 @@ func NewNagantFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Nagant M1895",
+		ID: "nagant_m1895",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Nagant M1895",
+				ID:    "nagant_m1895",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Nagant M1895 (Dual)",
+				ID:    "nagant_m1895_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Nagant M1895 Precision",
+				ID:    "nagant_m1895_precision",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Nagant M1895 Silencer",
+				ID:    "nagant_m1895_silencer",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Nagant M1895 Silencer (Dual)",
+				ID:    "nagant_m1895_silencer_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Nagant M1895 Deadeye",
+				ID:    "nagant_m1895_deadeye",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

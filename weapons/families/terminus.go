@@ -21,15 +21,15 @@ func NewTerminusFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Terminus",
+		ID: "terminus",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Terminus",
+				ID:    "terminus",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Terminus Shorty",
+				ID:    "terminus_shorty",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

@@ -19,10 +19,10 @@ func New1890Family() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "1890 Cavalry",
+		ID: "1890_cavalry",
 		Variants: []weapons.Gun{
 			{
-				Name:  "1890 Cavalry",
+				ID:    "1890_cavalry",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},

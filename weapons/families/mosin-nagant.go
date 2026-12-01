@@ -19,25 +19,25 @@ func NewMosinNagantFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Mosin-Nagant",
+		ID: "mosin_nagant",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Mosin-Nagant",
+				ID:    "mosin_nagant",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Mosin-Nagant Bayonet",
+				ID:    "mosin_nagant_bayonet",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Mosin-Nagant Sniper",
+				ID:    "mosin_nagant_sniper",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Mosin-Nagant Avtomat",
+				ID:    "mosin_nagant_avtomat",
 				Ammo:  ammoGroup,
 				Slots: 5,
 			},

@@ -20,30 +20,30 @@ func NewRomeroFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Romero 77",
+		ID: "romero_77",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Romero 77",
+				ID:    "romero_77",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Romero 77 Alamo",
+				ID:    "romero_77_alamo",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Romero 77 Shorty",
+				ID:    "romero_77_shorty",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Romero 77 Hatchet",
+				ID:    "romero_77_hatchet",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Romero 77 Talon",
+				ID:    "romero_77_talon",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},

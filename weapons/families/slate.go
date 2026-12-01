@@ -19,15 +19,15 @@ func NewSlateFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Slate",
+		ID: "slate",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Slate",
+				ID:    "slate",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Slate Riposte",
+				ID:    "slate_riposte",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},

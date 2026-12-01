@@ -20,40 +20,40 @@ func NewSparksFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Sparks",
+		ID: "sparks",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Sparks",
+				ID:    "sparks",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Sparks Pistol",
+				ID:    "sparks_pistol",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Sparks Pistol (Dual)",
+				ID:    "sparks_pistol_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Sparks Silencer",
+				ID:    "sparks_silencer",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Sparks Sniper",
+				ID:    "sparks_sniper",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Sparks Pistol Silencer",
+				ID:    "sparks_pistol_silencer",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Sparks Pistol Silencer (Dual)",
+				ID:    "sparks_pistol_silencer_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

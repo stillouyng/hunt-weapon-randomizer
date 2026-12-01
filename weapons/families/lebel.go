@@ -19,25 +19,25 @@ func NewLebelFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Lebel 1886",
+		ID: "lebel_1886",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Lebel 1886",
+				ID:    "lebel_1886",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Lebel 1886 Aperture",
+				ID:    "lebel_1886_aperture",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Lebel 1886 Talon",
+				ID:    "lebel_1886_talon",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Lebel 1886 Marksman",
+				ID:    "lebel_1886_marksman",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},

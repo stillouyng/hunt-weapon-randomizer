@@ -19,15 +19,15 @@ func NewMaynardFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Maynard Sniper",
+		ID: "maynard_sniper",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Maynard Sniper",
+				ID:    "maynard_sniper",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Maynard Sniper Silencer",
+				ID:    "maynard_sniper_silencer",
 				Ammo:  ammoGroup,
 				Slots: 5,
 			},

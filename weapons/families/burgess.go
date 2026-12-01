@@ -21,20 +21,20 @@ func NewBurgessFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Burgess",
+		ID: "burgess",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Burgess",
+				ID:    "burgess",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Burgess Bayonet",
+				ID:    "burgess_bayonet",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Burgess Trauma",
+				ID:    "burgess_trauma",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},

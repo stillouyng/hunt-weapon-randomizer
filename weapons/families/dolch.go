@@ -17,40 +17,40 @@ func NewDolchFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Dolch 96",
+		ID: "dolch_96",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Dolch 96",
+				ID:    "dolch_96",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Dolch 96 (Dual)",
+				ID:    "dolch_96_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Dolch 96 Claw",
+				ID:    "dolch_96_claw",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Dolch 96 Claw (Dual)",
+				ID:    "dolch_96_claw_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Dolch 96 Bullseye",
+				ID:    "dolch_96_bullseye",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Dolch 96 Bullseye (Dual)",
+				ID:    "dolch_96_bullseye_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Dolch 96 Precision",
+				ID:    "dolch_96_precision",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},

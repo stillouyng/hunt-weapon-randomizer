@@ -19,25 +19,25 @@ func NewUppercutFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Uppercut",
+		ID: "uppercut",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Uppercut",
+				ID:    "uppercut",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Uppercut (Dual)",
+				ID:    "uppercut_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Uppercut Precision",
+				ID:    "uppercut_precision",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Uppercut Deadeye",
+				ID:    "uppercut_deadeye",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},

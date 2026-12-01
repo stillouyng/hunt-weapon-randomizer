@@ -19,40 +19,40 @@ func NewBornheimFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Bornheim No.3",
+		ID: "bornheim_no.3",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Bornheim No.3",
+				ID:    "bornheim_no.3",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Bornheim No.3 (Dual)",
+				ID:    "bornheim_no.3_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Bornheim No.3 Match",
+				ID:    "bornheim_no.3_match",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Bornheim No.3 Silencer",
+				ID:    "bornheim_no.3_silencer",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Bornheim No.3 Silencer (Dual)",
+				ID:    "bornheim_no.3_silencer_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Bornheim No.3 Extended",
+				ID:    "bornheim_no.3_extended",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Bornheim No.3 Extended (Dual)",
+				ID:    "bornheim_no.3_extended_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

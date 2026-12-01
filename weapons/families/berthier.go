@@ -19,25 +19,25 @@ func NewBerthierFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Berthier 1892",
+		ID: "berthier_1892",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Berthier 1892",
+				ID:    "berthier_1892",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Berthier 1892 Riposte",
+				ID:    "berthier_1892_riposte",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Berthier 1892 Deadeye",
+				ID:    "berthier_1892_deadeye",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Berthier 1992 Marksman",
+				ID:    "berthier_1992_marksman",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},

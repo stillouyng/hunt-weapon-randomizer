@@ -19,35 +19,35 @@ func NewSpringfieldFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Springfield 1866",
+		ID: "springfield_1866",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Springfield 1866",
+				ID:    "springfield_1866",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Springfield 1866 Marksman",
+				ID:    "springfield_1866_marksman",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Springfield 1866 Shorty",
+				ID:    "springfield_1866_shorty",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Springfield 1866 Striker",
+				ID:    "springfield_1866_striker",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Springfield 1866 Bullseye",
+				ID:    "springfield_1866_bullseye",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Springfield 1866 Bayonet",
+				ID:    "springfield_1866_bayonet",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},

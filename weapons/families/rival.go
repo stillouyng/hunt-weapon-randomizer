@@ -21,25 +21,25 @@ func NewRivalFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Rival 78",
+		ID: "rival_78",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Rival 78",
+				ID:    "rival_78",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Rival 78 Shorty",
+				ID:    "rival_78_shorty",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Rival 78 Trauma",
+				ID:    "rival_78_trauma",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Rival 78 Mace",
+				ID:    "rival_78_mace",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

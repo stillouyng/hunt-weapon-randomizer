@@ -17,35 +17,35 @@ func NewMeleeFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Melee",
+		ID: "melee",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Combat Axe",
+				ID:    "combat_axe",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Katana",
+				ID:    "katana",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Railroad Hammer",
+				ID:    "railroad_hammer",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Baseball Bat",
+				ID:    "baseball_bat",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Cavalry Saber",
+				ID:    "cavalry_saber",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Machete",
+				ID:    "machete",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},

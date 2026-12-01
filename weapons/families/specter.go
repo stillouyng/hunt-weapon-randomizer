@@ -20,20 +20,20 @@ func NewSpecterFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Specter 1882",
+		ID: "specter_1882",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Specter 1882",
+				ID:    "specter_1882",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Specter 1882 Shorty",
+				ID:    "specter_1882_shorty",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Specter 1882 Bayonet",
+				ID:    "specter_1882_bayonet",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},

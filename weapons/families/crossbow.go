@@ -20,15 +20,15 @@ func NewCrossbowFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Crossbow",
+		ID: "crossbow",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Crossbow",
+				ID:    "crossbow",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Crossbow Deadeye",
+				ID:    "crossbow_deadeye",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},

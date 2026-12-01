@@ -22,20 +22,20 @@ func NewVandalFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Vandal 73C",
+		ID: "vandal_73c",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Vandal 73C",
+				ID:    "vandal_73c",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Vandal 73C Striker",
+				ID:    "vandal_73c_striker",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Vandal 73C Bullseye",
+				ID:    "vandal_73c_bullseye",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

@@ -13,7 +13,7 @@ func FilterByAvailableSlots(c weapons.WeaponCatalog, maxSlots int) weapons.Weapo
 		}
 		if len(available) > 0 {
 			catalog = append(catalog, weapons.GunFamily{
-				Name:     family.Name,
+				ID:       family.ID,
 				Variants: available,
 			})
 		}

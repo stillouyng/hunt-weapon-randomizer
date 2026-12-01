@@ -18,25 +18,25 @@ func NewNewArmyFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "New Army",
+		ID: "new_army",
 		Variants: []weapons.Gun{
 			{
-				Name:  "New Army",
+				ID:    "new_army",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "New Army (Dual)",
+				ID:    "new_army_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "New Army Swift",
+				ID:    "new_army_swift",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "New Army Swift (Dual)",
+				ID:    "new_army_swift_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

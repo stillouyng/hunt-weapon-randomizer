@@ -21,35 +21,35 @@ func NewVetterliFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Vetterli 71",
+		ID: "vetterli_71",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Vetterli 71",
+				ID:    "vetterli_71",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Vetterli 71 Deadeye",
+				ID:    "vetterli_71_deadeye",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Vetterli 71 Marksman",
+				ID:    "vetterli_71_marksman",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Vetterli 71 Bayonet",
+				ID:    "vetterli_71_bayonet",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Vetterli 71 Silencer",
+				ID:    "vetterli_71_silencer",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "Vetterli 71 Cyclone",
+				ID:    "vetterli_71_cyclone",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},

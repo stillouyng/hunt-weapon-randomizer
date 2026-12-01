@@ -19,25 +19,25 @@ func NewLancasterFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Lancaster",
+		ID: "lancaster",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Lancaster",
+				ID:    "lancaster",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Lancaster (Dual)",
+				ID:    "lancaster_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Lancaster Cleaver",
+				ID:    "lancaster_cleaver",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Lancaster Cleaver (Dual)",
+				ID:    "lancaster_cleaver_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

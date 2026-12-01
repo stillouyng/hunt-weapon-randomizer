@@ -17,17 +17,15 @@ func RandomAmmo(g weapons.AmmoGroup, rng *rand.Rand) weapons.AmmoType {
 	return g.Types[rng.Intn(len(g.Types))]
 }
 
-func RandomGunAmmo(g weapons.Gun, rng *rand.Rand) weapons.Ammunition {
-	ammo := make([]weapons.AmmoSelection, 0, len(g.Ammo))
+func RandomGunAmmo(g weapons.Gun, rng *rand.Rand) []weapons.AmmoPick {
+	ammo := make([]weapons.AmmoPick, 0, len(g.Ammo))
 
 	for _, group := range g.Ammo {
-		ammo = append(ammo, weapons.AmmoSelection{
+		ammo = append(ammo, weapons.AmmoPick{
 			Class: group.Class,
 			Type:  RandomAmmo(group, rng),
 		})
 	}
 
-	return weapons.Ammunition{
-		Ammo: ammo,
-	}
+	return ammo
 }

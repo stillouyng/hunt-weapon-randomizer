@@ -19,10 +19,10 @@ func NewChuKoNuFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Chu Ko Nu",
+		ID: "chu_ko_nu",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Chu Ko Nu",
+				ID:    "chu_ko_nu",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

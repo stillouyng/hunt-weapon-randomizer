@@ -20,50 +20,50 @@ func NewScottfieldFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Scottfield",
+		ID: "scottfield",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Scottfield",
+				ID:    "scottfield",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Scottfield (Dual)",
+				ID:    "scottfield_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Scottfield Brawler",
+				ID:    "scottfield_brawler",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Scottfield Brawler (Dual)",
+				ID:    "scottfield_brawler_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Scottfield Spitfire",
+				ID:    "scottfield_spitfire",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Scottfield Spitfire (Dual)",
+				ID:    "scottfield_spitfire_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Scottfield Precision",
+				ID:    "scottfield_precision",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Scottfield Swift",
+				ID:    "scottfield_swift",
 				Ammo:  ammoGroup,
 				Slots: 1,
 			},
 			{
-				Name:  "Scottfield Swift (Dual)",
+				ID:    "scottfield_swift_(dual)",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

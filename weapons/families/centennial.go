@@ -21,35 +21,35 @@ func NewCentennialFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Centennial",
+		ID: "centennial",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Centennial",
+				ID:    "centennial",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Centennial Shorty",
+				ID:    "centennial_shorty",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Centennial Sniper",
+				ID:    "centennial_sniper",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Centennial Shorty Silencer",
+				ID:    "centennial_shorty_silencer",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
 			{
-				Name:  "Centennial Trauma",
+				ID:    "centennial_trauma",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Centennial Pointman",
+				ID:    "centennial_pointman",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

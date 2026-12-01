@@ -18,20 +18,20 @@ func NewMakoFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "Mako 1895",
+		ID: "mako_1895",
 		Variants: []weapons.Gun{
 			{
-				Name:  "Mako 1895",
+				ID:    "mako_1895",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Mako 1895 Claw",
+				ID:    "mako_1895_claw",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},
 			{
-				Name:  "Mako 1895 Aperture",
+				ID:    "mako_1895_aperture",
 				Ammo:  ammoGroup,
 				Slots: 4,
 			},

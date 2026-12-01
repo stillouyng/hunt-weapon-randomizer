@@ -19,20 +19,20 @@ func New1865Family() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		Name: "1865 Carbine",
+		ID: "1865_carbine",
 		Variants: []weapons.Gun{
 			{
-				Name:  "1865 Carbine",
+				ID:    "1865_carbine",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "1865 Carbine Aperture",
+				ID:    "1865_carbine_aperture",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
 			{
-				Name:  "1865 Carbine Silencer",
+				ID:    "1865_carbine_silencer",
 				Ammo:  ammoGroup,
 				Slots: 3,
 			},
