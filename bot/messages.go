@@ -16,5 +16,5 @@ func formatGun(title string, g i18n.LocalizedGun) string {
 }
 
 func formatLoadout(tr *i18n.Translator, lang string, l i18n.LocalizedLoadout) string {
-	return formatGun(tr.UI(lang, "primary"), l.Primary) + "\n" + formatGun(tr.UI(lang, "secondary"), l.Secondary)
+	return formatGun(tr.UI(lang, string(MessagePrimary)), l.Primary) + "\n" + formatGun(tr.UI(lang, string(MessageSecondary)), l.Secondary)
 }

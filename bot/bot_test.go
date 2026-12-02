@@ -2,6 +2,7 @@ package bot
 
 import (
 	"hunt-showdown/i18n"
+	"strings"
 	"sync"
 	"testing"
 )
@@ -186,5 +187,30 @@ func TestHandlers_Lang(t *testing.T) {
 
 	if got := h.lang(123); got != "ru" {
 		t.Errorf("got %q, want %q", got, "ru")
+	}
+}
+
+func assertTranslated(t *testing.T, lang, id, got string) {
+	t.Helper()
+
+	if strings.TrimSpace(got) == "" {
+		t.Errorf("[%s] empty translation for %s", lang, id)
+		return
+	}
+	if got == id {
+		t.Errorf("[%s] missing translation for %s", lang, id)
+	}
+}
+
+func TestLocalesUI(t *testing.T) {
+	tr, err := i18n.New("en")
+	if err != nil {
+		t.Fatalf("failed to initialize translator: %v", err)
+	}
+
+	for _, lang := range tr.Languages() {
+		for _, message := range MessageTextsList {
+			assertTranslated(t, lang, string(message), tr.UI(lang, string(message)))
+		}
 	}
 }

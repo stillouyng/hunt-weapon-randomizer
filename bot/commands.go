@@ -29,6 +29,10 @@ func (h *Handlers) lang(userID int64) string {
 	return h.tr.Default()
 }
 
+func (h *Handlers) message(lang string, key MessageText) string {
+	return h.tr.UI(lang, string(key))
+}
+
 func (h *Handlers) edit(ctx *th.Context, cq *telego.CallbackQuery, text string, kb *telego.InlineKeyboardMarkup) error {
 	_ = h.bot.AnswerCallbackQuery(ctx, tu.CallbackQuery(cq.ID))
 	_, err := h.bot.EditMessageText(ctx, &telego.EditMessageTextParams{
@@ -45,7 +49,7 @@ func (h *Handlers) Start(ctx *th.Context, u telego.Update) error {
 	def := h.tr.Default()
 	_, err := h.bot.SendMessage(ctx, tu.Message(
 		tu.ID(u.Message.Chat.ID),
-		h.tr.UI(def, "choose_language"),
+		h.message(def, MessageChooseLang),
 	).WithReplyMarkup(langKeyboard(h.tr)))
 	return err
 }
@@ -57,30 +61,30 @@ func (h *Handlers) SetLang(ctx *th.Context, u telego.Update) error {
 		return nil
 	}
 	h.users.SetLang(cq.From.ID, code)
-	return h.edit(ctx, cq, h.tr.UI(code, "main_menu"), mainMenu(h.tr, code))
+	return h.edit(ctx, cq, h.message(code, MessageMainMenu), mainMenu(h.tr, code))
 }
 
 func (h *Handlers) Menu(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
 	lang := h.lang(cq.From.ID)
-	return h.edit(ctx, cq, h.tr.UI(lang, "main_menu"), mainMenu(h.tr, lang))
+	return h.edit(ctx, cq, h.message(lang, MessageMainMenu), mainMenu(h.tr, lang))
 }
 
 func (h *Handlers) Settings(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
 	lang := h.lang(cq.From.ID)
-	return h.edit(ctx, cq, h.tr.UI(lang, "settings"), settingsMenu(h.tr, lang))
+	return h.edit(ctx, cq, h.message(lang, MessageSettings), settingsMenu(h.tr, lang))
 }
 
 func (h *Handlers) ChooseLang(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
-	return h.edit(ctx, cq, h.tr.UI(h.lang(cq.From.ID), "choose_language"), langKeyboard(h.tr))
+	return h.edit(ctx, cq, h.message(h.lang(cq.From.ID), MessageChooseLang), langKeyboard(h.tr))
 }
 
 func (h *Handlers) Back(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
 	lang := h.lang(cq.From.ID)
-	return h.edit(ctx, cq, h.tr.UI(h.lang(cq.From.ID), "main_menu"), mainMenu(h.tr, lang))
+	return h.edit(ctx, cq, h.message(h.lang(cq.From.ID), MessageMainMenu), mainMenu(h.tr, lang))
 }
 
 func (h *Handlers) Random(ctx *th.Context, u telego.Update) error {
