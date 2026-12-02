@@ -4,12 +4,13 @@ import (
 	"context"
 	"hunt-showdown/i18n"
 	"hunt-showdown/weapons"
+	"log/slog"
 
 	"github.com/mymmrac/telego"
 	th "github.com/mymmrac/telego/telegohandler"
 )
 
-func Run(ctx context.Context, token string, tr *i18n.Translator, catalog weapons.WeaponCatalog) error {
+func Run(ctx context.Context, token string, tr *i18n.Translator, catalog weapons.WeaponCatalog, logger *slog.Logger) error {
 	b, err := telego.NewBot(token)
 	if err != nil {
 		return err
@@ -25,7 +26,7 @@ func Run(ctx context.Context, token string, tr *i18n.Translator, catalog weapons
 		return err
 	}
 
-	h := &Handlers{bot: b, tr: tr, users: NewMemoryStore(), catalog: catalog}
+	h := &Handlers{bot: b, tr: tr, users: NewMemoryStore(), catalog: catalog, logger: logger}
 
 	bh.Handle(h.Start, th.CommandEqual("start"))
 	bh.Handle(h.SetLang, th.CallbackDataPrefix("lang:"))

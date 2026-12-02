@@ -4,7 +4,10 @@ import (
 	"hunt-showdown/i18n"
 	"hunt-showdown/randomizer"
 	"hunt-showdown/weapons"
+	"log/slog"
+	"math/rand"
 	"strings"
+	"time"
 
 	"github.com/mymmrac/telego"
 	th "github.com/mymmrac/telego/telegohandler"
@@ -16,6 +19,7 @@ type Handlers struct {
 	tr      *i18n.Translator
 	users   UserStore
 	catalog weapons.WeaponCatalog
+	logger  *slog.Logger
 }
 
 func (h *Handlers) lang(userID int64) string {
@@ -81,7 +85,10 @@ func (h *Handlers) Back(ctx *th.Context, u telego.Update) error {
 func (h *Handlers) Random(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
 	lang := h.lang(cq.From.ID)
-	loadout := randomizer.GenerateLoadout()
+	catalog := h.catalog
+	logger := h.logger
+	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
+	loadout := randomizer.GenerateLoadout(catalog, logger, rng)
 	text := formatLoadout(h.tr, lang, h.tr.Translate(loadout, lang))
 
 	return h.edit(ctx, cq, text, mainMenu(h.tr, lang))

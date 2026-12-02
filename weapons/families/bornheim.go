@@ -27,7 +27,7 @@ func NewBornheimFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "bornheim_no3_(dual)",
+				ID:    "bornheim_no3_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -42,7 +42,7 @@ func NewBornheimFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "bornheim_no3_silencer_(dual)",
+				ID:    "bornheim_no3_silencer_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},
@@ -52,7 +52,7 @@ func NewBornheimFamily() weapons.GunFamily {
 				Slots: 1,
 			},
 			{
-				ID:    "bornheim_no3_extended_(dual)",
+				ID:    "bornheim_no3_extended_dual",
 				Ammo:  ammoGroup,
 				Slots: 2,
 			},

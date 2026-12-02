@@ -1,48 +1,52 @@
 package randomizer
 
 import (
-	"fmt"
 	"hunt-showdown/weapons"
+	"log/slog"
 	"math/rand"
-	"time"
 )
 
-func GenerateLoadout() weapons.Loadout {
+func GenerateLoadout(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *rand.Rand) weapons.Loadout {
 
 	const MaxSize int = 5
 
 	loadout := weapons.Loadout{}
-	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
-	catalog := weapons.CollectWeapons()
-
-	// Test
-	x := 0
-	for _, family := range catalog.Families {
-		x += len(family.Variants)
-	}
-	fmt.Printf("Total weapons: %d\n", x)
-	// End test
 
 	slotsLeft := MaxSize
 
 	for i := range 2 {
-
-		fmt.Printf("Choosing #%d weapon\nSlots left: %d\n", i+1, slotsLeft)
+		logger.Debug(
+			"Choosing weapon",
+			"number", i+1,
+			"slots_left", slotsLeft,
+		)
 		if slotsLeft == 0 {
 			break
 		}
-		if slotsLeft != MaxSize {
-			catalog = FilterByAvailableSlots(catalog, slotsLeft)
-		}
+
+		catalog = FilterByAvailableSlots(catalog, slotsLeft)
+
 		family := RandomFamily(catalog, rng)
-		fmt.Printf("Chosen Family: %s, (%d variants)\n", family.ID, len(family.Variants))
+		logger.Debug(
+			"Chosen Family",
+			"family_id", family.ID,
+			"variants", len(family.Variants),
+		)
 
 		gun := RandomWeaponType(family, rng)
-		fmt.Printf("Chosen Weapon: %s\n", gun.ID)
+		logger.Debug(
+			"Chosen Weapon",
+			"gun_id", gun.ID,
+		)
 
 		ammo := RandomGunAmmo(gun, rng)
 		for i, item := range ammo {
-			fmt.Printf("Chosen Ammo #%d: %s (Type: %s)\n", i+1, item.Type, item.Class)
+			logger.Debug(
+				"Chosen Ammo",
+				"number", i+1,
+				"ammo_type", item.Type,
+				"ammo_class", item.Class,
+			)
 		}
 		if i == 0 {
 			loadout.Primary = weapons.GunPick{
@@ -59,8 +63,12 @@ func GenerateLoadout() weapons.Loadout {
 		}
 		slotsLeft = slotsLeft - gun.Slots
 	}
-	fmt.Print("-----------------------------------\n")
-	fmt.Printf("Loadout is:\nPrimary Gun: %s, (Ammo: %s)\nSecondary Gun: %s, (Ammo: %s)\n", loadout.Primary.GunID, loadout.Primary.Ammo, loadout.Secondary.GunID, loadout.Secondary.Ammo)
-	fmt.Print("-----------------------------------\n")
+	logger.Debug(
+		"Loadout is",
+		"primary_gun", loadout.Primary.GunID,
+		"primary_ammo", loadout.Primary.Ammo,
+		"secondary_gun", loadout.Secondary.GunID,
+		"secondary_ammo", loadout.Secondary.Ammo,
+	)
 	return loadout
 }
