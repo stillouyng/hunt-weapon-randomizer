@@ -7,24 +7,6 @@ import (
 	"testing"
 )
 
-func assertTranslationExists(
-	t *testing.T,
-	translations map[string]string,
-	id string,
-) {
-	t.Helper()
-
-	value, ok := translations[id]
-	if !ok {
-		t.Errorf("missing translation for ID %q", id)
-		return
-	}
-
-	if strings.TrimSpace(value) == "" {
-		t.Errorf("empty translation for ID %q", id)
-	}
-}
-
 func assertTranslated(t *testing.T, lang, category, id, got string) {
 	t.Helper()
 
