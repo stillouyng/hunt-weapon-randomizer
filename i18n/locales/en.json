@@ -1,5 +1,6 @@
 {
   "name": "English",
+  "emoji": "\uD83C\uDDEC\uD83C\uDDE7",
   "ui": {
     "welcome": "Hi! Let's add some fun!",
     "choose_language": "Alright, let's choose the language",

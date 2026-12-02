@@ -34,6 +34,7 @@ func (h *Handlers) edit(ctx *th.Context, cq *telego.CallbackQuery, text string, 
 	_, err := h.bot.EditMessageText(ctx, &telego.EditMessageTextParams{
 		ChatID:      tu.ID(cq.Message.GetChat().ID),
 		MessageID:   cq.Message.GetMessageID(),
+		ParseMode:   telego.ModeHTML,
 		Text:        text,
 		ReplyMarkup: kb,
 	})

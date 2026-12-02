@@ -1,5 +1,6 @@
 {
   "name": "Russian",
+  "emoji": "\uD83C\uDDF7\uD83C\uDDFA",
   "ui": {
     "welcome": "Привет! Делай делай делай!",
     "choose_language": "Хорошо, выберите язык",

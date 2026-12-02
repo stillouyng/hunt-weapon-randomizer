@@ -97,7 +97,9 @@ func (t *Translator) Has(lang string) bool { _, ok := t.locales[lang]; return ok
 
 func (t *Translator) Default() string { return t.def }
 
-func (t *Translator) LangName(code string) string { return t.locales[code].Name }
+func (t *Translator) LangName(code string) string {
+	return t.locales[code].Name + " " + t.locales[code].Emoji
+}
 
 func (t *Translator) Languages() []string {
 	out := make([]string, 0, len(t.locales))

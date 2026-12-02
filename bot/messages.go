@@ -8,9 +8,9 @@ import (
 
 func formatGun(title string, g i18n.LocalizedGun) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s: %s (%s)\n", title, g.Gun, g.Family) // nolint: unhandled
+	_, _ = fmt.Fprintf(&b, "%s: <b>%s</b> (%s)\n", title, g.Gun, g.Family)
 	for _, a := range g.Ammo {
-		fmt.Fprintf(&b, " • %s – %s\n", a.Class, a.Type) // nolint: unhandled
+		_, _ = fmt.Fprintf(&b, " • %s – %s\n", a.Class, a.Type)
 	}
 	return b.String()
 }

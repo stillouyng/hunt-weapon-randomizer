@@ -23,6 +23,7 @@ type AmmoNames struct {
 
 type Locale struct {
 	Name     string
+	Emoji    string
 	UI       map[string]string `json:"ui"`
 	Families map[string]string `json:"families"`
 	Weapons  map[string]string `json:"weapons"`
