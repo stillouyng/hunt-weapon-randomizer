@@ -20,7 +20,6 @@ type WeaponCatalog struct {
 	Families []GunFamily
 }
 
-// Randomizer
 type AmmoPick struct {
 	Class AmmoClass
 	Type  AmmoType

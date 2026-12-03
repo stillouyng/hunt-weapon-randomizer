@@ -283,5 +283,73 @@
         "poison_bolt": "Poison Bolt"
       }
     }
+  },
+  "consumables": {
+    "categories": {
+      "throwable": "Throwable",
+      "placeable": "Placeable",
+      "shots": "Shots",
+      "tarot": "Tarot"
+    },
+    "items": {
+      "dark_dynamite_satchel": "Dark Dynamite Satchel",
+      "ammo_box": "Ammo Box",
+      "tool_box": "Tool Box",
+      "medical_pack": "Medical Pack",
+      "vitality_shot": "Vitality Shot",
+      "vitality_shot_weak": "Vitality Shot Weak",
+      "recovery_shot": "Recovery Shot",
+      "antidote_shot": "Antidote Shot",
+      "antidote_shot_weak": "Antidote Shot Weak",
+      "regeneration_shot": "Regeneration Shot",
+      "regeneration_shot_weak": "Regeneration Shot Weak",
+      "stamina_shot": "Stamina Shot",
+      "stamina_shot_weak": "Stamina Shot Weak",
+      "the_atlas": "The Atlas",
+      "the_chariot": "The Chariot",
+      "the_devil": "The Devil",
+      "the_empress": "The Empress",
+      "the_fool": "The Fool",
+      "the_garden": "The Garden",
+      "the_hanged_man": "The Hanged Man",
+      "the_high_priestess": "The High Priestess",
+      "the_judgement": "The Judgement",
+      "the_magician": "The Magician",
+      "the_pathfinder": "The Pathfinder",
+      "the_sun": "The Sun",
+      "the_temperance": "The Temperance",
+      "the_tower": "The Tower",
+      "the_world": "The World",
+      "fire_bomb": "Fire Bomb",
+      "hellfire_bomb": "Hellfire Bomb",
+      "liquid_fire_bomb": "Liquid Fire Bomb",
+      "dynamite_stick": "Dynamite Stick",
+      "dynamite_bundle": "Dynamite Bundle",
+      "waxed_dynamite_stick": "Waxed Dynamite Stick",
+      "big_dynamite_bundle": "Big Dynamite Bundle",
+      "sticky_bomb": "Sticky Bomb",
+      "frag_bomb": "Frag Bomb",
+      "stalker_bettle": "Stalker Bettle",
+      "choke_bettle": "Choke Bettle",
+      "fire_bettle": "Fire Bettle",
+      "chaos_bomb": "Chaos Bomb",
+      "concertina_bomb": "Concertina Bomb",
+      "flash_bomb": "Flash Bomb",
+      "hive_bomb": "Hive Bomb",
+      "poison_bomb": "Poison Bomb"
+    }
+  },
+  "tools": {
+    "families": {
+      "distraction": "Distraction",
+      "healing": "Healing",
+      "fire_light": "Fire/Light",
+      "melee": "Melee",
+      "throwable_melee": "Throwable Melee",
+      "pocket_pistols": "Pocket Pistols",
+      "traps": "Traps",
+      "others": "Others"
+    },
+    "items": {}
   }
 }

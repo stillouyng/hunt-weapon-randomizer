@@ -245,5 +245,60 @@
         "poison_bolt": "Ядовитый болт"
       }
     }
+  },
+  "consumables": {
+    "categories": {
+      "throwable": "Бросаемое",
+      "placeable": "Размещаемое",
+      "shots": "Шприцы",
+      "tarot": "Карта таро"
+    },
+    "items": {
+      "dark_dynamite_satchel": "Связка темного динамита",
+      "ammo_box": "Коробка с боеприпасами",
+      "tool_box": "Ящик с инструментами",
+      "medical_pack": "Медицинский набор",
+      "vitality_shot": "Шприц с лекарством",
+      "vitality_shot_weak": "Шприц с лекарством (слабый)",
+      "recovery_shot": "Шприц восполнения",
+      "antidote_shot": "Шприц с противоядием",
+      "antidote_shot_weak": "Шприц с противоядием (слабый)",
+      "regeneration_shot": "Шприц с обезбаливающим",
+      "regeneration_shot_weak": "Шприц с обезбаливающим (слабый)",
+      "stamina_shot": "Шприц со стимулятором",
+      "stamina_shot_weak": "Шприц со стимулятором (слабый)",
+      "the_atlas": "Атлас",
+      "the_chariot": "Колесница",
+      "the_devil": "Дьявол",
+      "the_empress": "Императрица",
+      "the_fool": "Дурак",
+      "the_garden": "Сад",
+      "the_hanged_man": "Повешенный",
+      "the_high_priestess": "Верховная жрица",
+      "the_judgement": "Суд",
+      "the_magician": "Маг",
+      "the_pathfinder": "Следопыт",
+      "the_sun": "Солнце",
+      "the_temperance": "Умеренность",
+      "the_tower": "Башня",
+      "the_world": "Мир",
+      "fire_bomb": "Зажигательная смесь",
+      "hellfire_bomb": "Бомба «Адское пламя»",
+      "liquid_fire_bomb": "Бомба «Жидкий огонь»",
+      "dynamite_stick": "Динамитная шашка",
+      "dynamite_bundle": "Связка динамитных шашек",
+      "waxed_dynamite_stick": "Влагостойкая динамитная шашка",
+      "big_dynamite_bundle": "Большая связка динамитных шашек",
+      "sticky_bomb": "Бомба-липучка",
+      "frag_bomb": "Осколочная граната",
+      "stalker_bettle": "Жук-ловец",
+      "choke_bettle": "Жук-душитель",
+      "fire_bettle": "Огнежук",
+      "chaos_bomb": "Бомба «Хаос»",
+      "concertina_bomb": "Бомба с колючей проволокой",
+      "flash_bomb": "Световая граната",
+      "hive_bomb": "Бомба «Улей»",
+      "poison_bomb": "Граната с ядом"
+    }
   }
 }
