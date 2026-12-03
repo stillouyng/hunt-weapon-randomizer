@@ -52,19 +52,19 @@ func (t *Translator) lookup(lang string, pick func(Locale) map[string]string, id
 }
 
 func (t *Translator) family(lang, id string) string {
-	return t.lookup(lang, func(l Locale) map[string]string { return l.Families }, id)
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Weapons.Families }, id)
 }
 
 func (t *Translator) weapon(lang, id string) string {
-	return t.lookup(lang, func(l Locale) map[string]string { return l.Weapons }, id)
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Weapons.Guns }, id)
 }
 
 func (t *Translator) ammoClass(lang, id string) string {
-	return t.lookup(lang, func(l Locale) map[string]string { return l.Ammo.Class }, id)
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Weapons.Ammo.Class }, id)
 }
 
 func (t *Translator) ammoType(lang, id string) string {
-	return t.lookup(lang, func(l Locale) map[string]string { return l.Ammo.Type }, id)
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Weapons.Ammo.Type }, id)
 }
 
 func (t *Translator) gun(lang string, g weapons.GunPick) LocalizedGun {

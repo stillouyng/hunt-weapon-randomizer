@@ -24,14 +24,18 @@ func TestTranslatorLookup(t *testing.T) {
 		def: "en",
 		locales: map[string]Locale{
 			"en": {
-				Weapons: map[string]string{
-					"mosin": "Mosin-Nagant",
-					"lebel": "Lebel 1886",
+				Weapons: WeaponsLocale{
+					Guns: map[string]string{
+						"mosin": "Mosin-Nagant",
+						"lebel": "Lebel 1886",
+					},
 				},
 			},
 			"ru": {
-				Weapons: map[string]string{
-					"mosin": "Мосина-Нагана",
+				Weapons: WeaponsLocale{
+					Guns: map[string]string{
+						"mosin": "Мосина-Нагана",
+					},
 				},
 			},
 		},
@@ -98,7 +102,7 @@ func TestLocalesCoverWeaponCatalog(t *testing.T) {
 
 				for _, gun := range family.Variants {
 					assertTranslated(
-						t, lang, "weapon",
+						t, lang, "gun",
 						gun.ID,
 						tr.weapon(lang, gun.ID),
 					)
