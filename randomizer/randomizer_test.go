@@ -188,7 +188,7 @@ func TestGenerateLoadout(t *testing.T) {
 		},
 	}
 
-	got := GenerateLoadout(catalog, testLogger(), testRNG(42))
+	got := GenerateWeaponSet(catalog, testLogger(), testRNG(42))
 
 	if got.Primary.GunID == "" {
 		t.Fatal("expected a primary weapon")
@@ -214,7 +214,7 @@ func TestGenerateLoadout_RespectsSlotLimit(t *testing.T) {
 		},
 	}
 
-	got := GenerateLoadout(catalog, testLogger(), testRNG(42))
+	got := GenerateWeaponSet(catalog, testLogger(), testRNG(42))
 
 	slots := map[string]int{
 		"rifle_1": 2,
@@ -250,7 +250,7 @@ func TestGenerateLoadout_SlotsExhausted(t *testing.T) {
 		},
 	}
 
-	got := GenerateLoadout(catalog, testLogger(), testRNG(42))
+	got := GenerateWeaponSet(catalog, testLogger(), testRNG(42))
 
 	if got.Primary.GunID == "" {
 		t.Fatal("expected primary weapon")
@@ -281,13 +281,13 @@ func TestGenerateLoadout_Deterministic(t *testing.T) {
 		},
 	}
 
-	first := GenerateLoadout(
+	first := GenerateWeaponSet(
 		catalog,
 		testLogger(),
 		testRNG(42),
 	)
 
-	second := GenerateLoadout(
+	second := GenerateWeaponSet(
 		catalog,
 		testLogger(),
 		testRNG(42),

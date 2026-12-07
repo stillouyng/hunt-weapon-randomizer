@@ -86,10 +86,10 @@ func (t *Translator) UI(lang, key string) string {
 	return t.lookup(lang, func(l Locale) map[string]string { return l.UI }, key)
 }
 
-func (t *Translator) Translate(l weapons.Loadout, lang string) LocalizedLoadout {
+func (t *Translator) Translate(l weapons.Set, lang string) LocalizedLoadout {
 	return LocalizedLoadout{
-		Primary:   t.gun(lang, l.Primary),
-		Secondary: t.gun(lang, l.Secondary),
+		Primary:   t.gun(lang, l.Guns[0]),
+		Secondary: t.gun(lang, l.Guns[1]),
 	}
 }
 

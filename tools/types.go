@@ -12,3 +12,12 @@ type Item struct {
 type ToolCatalog struct {
 	Items []Item
 }
+
+type ToolPick struct {
+	ID         string
+	Categories []string
+}
+
+type Set struct {
+	Tools []ToolPick
+}
