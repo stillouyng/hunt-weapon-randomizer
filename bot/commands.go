@@ -93,7 +93,7 @@ func (h *Handlers) Random(ctx *th.Context, u telego.Update) error {
 	catalog := h.catalog
 	logger := h.logger
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
-	loadout := randomizer.GenerateLoadout(catalog, logger, rng)
+	loadout := randomizer.GenerateWeaponSet(catalog, logger, rng)
 	text := formatLoadout(h.tr, lang, h.tr.Translate(loadout, lang))
 
 	return h.edit(ctx, cq, text, mainMenu(h.tr, lang))

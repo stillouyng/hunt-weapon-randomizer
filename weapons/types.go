@@ -31,7 +31,6 @@ type GunPick struct {
 	Ammo     []AmmoPick
 }
 
-type Loadout struct {
-	Primary   GunPick
-	Secondary GunPick
+type Set struct {
+	Guns []GunPick
 }

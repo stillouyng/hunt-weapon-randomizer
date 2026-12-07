@@ -12,3 +12,12 @@ type Category struct {
 type ConsumableCatalog struct {
 	Categories []Category
 }
+
+type ConsumablePick struct {
+	ID       string
+	Category string
+}
+
+type Set struct {
+	Consumables []ConsumablePick
+}

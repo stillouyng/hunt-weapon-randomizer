@@ -6,11 +6,11 @@ import (
 	"math/rand"
 )
 
-func GenerateLoadout(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *rand.Rand) weapons.Loadout {
+func GenerateWeaponSet(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *rand.Rand) weapons.Set {
 
-	const MaxSize int = 5
+	const MaxSize int = 5 // That one is about to be changed asa we handle the "Quartermaster" trait.
 
-	loadout := weapons.Loadout{}
+	loadout := weapons.Set{}
 
 	slotsLeft := MaxSize
 
@@ -48,27 +48,20 @@ func GenerateLoadout(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *ra
 				"ammo_class", item.Class,
 			)
 		}
-		if i == 0 {
-			loadout.Primary = weapons.GunPick{
-				FamilyID: family.ID,
-				GunID:    gun.ID,
-				Ammo:     ammo,
-			}
-		} else {
-			loadout.Secondary = weapons.GunPick{
-				FamilyID: family.ID,
-				GunID:    gun.ID,
-				Ammo:     ammo,
-			}
-		}
+		loadout.Guns = append(loadout.Guns, weapons.GunPick{
+			FamilyID: family.ID,
+			GunID:    gun.ID,
+			Ammo:     ammo,
+		},
+		)
 		slotsLeft = slotsLeft - gun.Slots
 	}
 	logger.Debug(
 		"Loadout is",
-		"primary_gun", loadout.Primary.GunID,
-		"primary_ammo", loadout.Primary.Ammo,
-		"secondary_gun", loadout.Secondary.GunID,
-		"secondary_ammo", loadout.Secondary.Ammo,
+		"primary_gun", loadout.Guns[0].GunID,
+		"primary_ammo", loadout.Guns[0].Ammo,
+		"secondary_gun", loadout.Guns[1].GunID,
+		"secondary_ammo", loadout.Guns[1].Ammo,
 	)
 	return loadout
 }
