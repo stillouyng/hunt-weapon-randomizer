@@ -1,6 +1,7 @@
 package randomizer
 
 import (
+	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"math/rand"
 )
@@ -28,4 +29,22 @@ func RandomGunAmmo(g weapons.Gun, rng *rand.Rand) []weapons.AmmoPick {
 	}
 
 	return ammo
+}
+
+func RandomToolByMeta(t tools.ToolCatalog, rng *rand.Rand, metaID string) tools.ToolPick {
+	var toolsItems []tools.Item
+	for _, it := range t.Items {
+		if it.Meta.Type == metaID {
+			toolsItems = append(toolsItems, it)
+		}
+	}
+	index := rng.Intn(len(toolsItems))
+	var categories []string
+	for _, cat := range toolsItems[index].Categories {
+		categories = append(categories, cat.ID)
+	}
+	return tools.ToolPick{
+		ID:         toolsItems[index].ID,
+		Categories: categories,
+	}
 }

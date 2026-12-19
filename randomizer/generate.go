@@ -8,7 +8,7 @@ import (
 
 func GenerateWeaponSet(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *rand.Rand) weapons.Set {
 
-	const MaxSize int = 5 // That one is about to be changed asa we handle the "Quartermaster" trait.
+	const MaxSize int = 5 // That one is about to be changed as soon as we handle the "Quartermaster" trait.
 
 	loadout := weapons.Set{}
 
@@ -56,12 +56,33 @@ func GenerateWeaponSet(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *
 		)
 		slotsLeft = slotsLeft - gun.Slots
 	}
+	var primaryGun, primaryAmmo, secondaryGun, secondaryAmmo interface{}
+
+	if len(loadout.Guns) > 0 {
+		primaryGun = loadout.Guns[0].GunID
+		primaryAmmo = loadout.Guns[0].Ammo
+	}
+	if len(loadout.Guns) > 1 {
+		secondaryGun = loadout.Guns[1].GunID
+		secondaryAmmo = loadout.Guns[1].Ammo
+	}
+
 	logger.Debug(
 		"Loadout is",
-		"primary_gun", loadout.Guns[0].GunID,
-		"primary_ammo", loadout.Guns[0].Ammo,
-		"secondary_gun", loadout.Guns[1].GunID,
-		"secondary_ammo", loadout.Guns[1].Ammo,
+		"primary_gun", primaryGun,
+		"primary_ammo", primaryAmmo,
+		"secondary_gun", secondaryGun,
+		"secondary_ammo", secondaryAmmo,
 	)
 	return loadout
 }
+
+//func GenerateToolSet(catalog tools.ToolCatalog, logger *slog.Logger, rng *rand.Rand) tools.Set {
+//	logger.Debug("--------------------------------")
+//	logger.Debug("Tool generator started.")
+//
+//	// So, tools:
+//	// First item is melee.
+//	// Second one is for aid.
+//	// Third & Fourth are random.
+//}

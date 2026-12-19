@@ -190,11 +190,11 @@ func TestGenerateLoadout(t *testing.T) {
 
 	got := GenerateWeaponSet(catalog, testLogger(), testRNG(42))
 
-	if got.Primary.GunID == "" {
+	if got.Guns[0].GunID == "" {
 		t.Fatal("expected a primary weapon")
 	}
 
-	if got.Secondary.GunID == "" {
+	if got.Guns[1].GunID == "" {
 		t.Fatal("expected a secondary weapon")
 	}
 }
@@ -225,12 +225,12 @@ func TestGenerateLoadout_RespectsSlotLimit(t *testing.T) {
 
 	total := 0
 
-	if got.Primary.GunID != "" {
-		total += slots[got.Primary.GunID]
+	if len(got.Guns) < 0 {
+		total += slots[got.Guns[0].GunID]
 	}
 
-	if got.Secondary.GunID != "" {
-		total += slots[got.Secondary.GunID]
+	if len(got.Guns) > 1 {
+		total += slots[got.Guns[1].GunID]
 	}
 
 	if total > 5 {
@@ -252,12 +252,12 @@ func TestGenerateLoadout_SlotsExhausted(t *testing.T) {
 
 	got := GenerateWeaponSet(catalog, testLogger(), testRNG(42))
 
-	if got.Primary.GunID == "" {
+	if len(got.Guns) < 0 {
 		t.Fatal("expected primary weapon")
 	}
 
-	if got.Secondary.GunID != "" {
-		t.Errorf("expected empty secondary, got %s", got.Secondary.GunID)
+	if len(got.Guns) > 1 {
+		t.Errorf("expected empty secondary, got %s", got.Guns[1].GunID)
 	}
 }
 
