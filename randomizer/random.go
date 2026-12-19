@@ -4,6 +4,7 @@ import (
 	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"math/rand"
+	"slices"
 )
 
 func RandomFamily(c weapons.WeaponCatalog, rng *rand.Rand) weapons.GunFamily {
@@ -45,6 +46,24 @@ func RandomToolByMeta(t tools.ToolCatalog, rng *rand.Rand, metaID string) tools.
 	}
 	return tools.ToolPick{
 		ID:         toolsItems[index].ID,
+		Categories: categories,
+	}
+}
+
+func RandomToolExcept(t tools.ToolCatalog, rng *rand.Rand, exceptMeta []string) tools.ToolPick {
+	var availableItems []tools.Item
+	for _, it := range t.Items {
+		if !slices.Contains(exceptMeta, it.Meta.Type) {
+			availableItems = append(availableItems, it)
+		}
+	}
+	index := rng.Intn(len(availableItems))
+	categories := make([]string, 0, len(availableItems[index].Categories))
+	for _, cat := range availableItems[index].Categories {
+		categories = append(categories, cat.ID)
+	}
+	return tools.ToolPick{
+		ID:         availableItems[index].ID,
 		Categories: categories,
 	}
 }

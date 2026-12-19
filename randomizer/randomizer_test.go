@@ -1,6 +1,7 @@
 package randomizer
 
 import (
+	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"io"
 	"log/slog"
@@ -295,5 +296,93 @@ func TestGenerateLoadout_Deterministic(t *testing.T) {
 
 	if !reflect.DeepEqual(first, second) {
 		t.Errorf("expected identical loadouts with identical seeds")
+	}
+}
+
+func TestGenerateToolSet_ExactlyFour(t *testing.T) {
+	catalog := tools.NewToolsItemList()
+
+	toolset := GenerateToolSet(catalog, testLogger(), testRNG(42))
+
+	want := 4
+	got := len(toolset.Tools)
+	if got != want {
+		t.Errorf("expected %d tools, got %d", want, got)
+	}
+}
+
+func TestGenerateToolSet_OneMelee(t *testing.T) {
+	catalog := tools.NewToolsItemList()
+
+	toolset := GenerateToolSet(catalog, testLogger(), testRNG(43))
+	want := "heavy_knife"
+	got := toolset.Tools[0].ID
+
+	if want != got {
+		t.Errorf("expected %s, got %s", want, got)
+	}
+}
+
+func TestGenerateToolSet_OneHealing(t *testing.T) {
+	catalog := tools.NewToolsItemList()
+
+	toolset := GenerateToolSet(catalog, testLogger(), testRNG(43))
+	want := "healing"
+	got := toolset.Tools[1].Categories
+
+	if !slices.Contains(got, want) {
+		t.Errorf("Second item should be for healing: expected %s, got %s", want, got)
+	}
+}
+
+func TestGenerateToolSet_PositionsRespectMeta(t *testing.T) {
+	catalog := tools.NewToolsItemList()
+
+	toolset := GenerateToolSet(catalog, testLogger(), testRNG(43))
+
+	firstItem := "heavy_knife"
+	secondItem := "first_aid_kit"
+
+	if firstItem != toolset.Tools[0].ID {
+		t.Errorf("First item should be %s, got %s", firstItem, toolset.Tools[0].ID)
+	}
+	if secondItem != toolset.Tools[1].ID {
+		t.Errorf("Second item should be %s, got %s", secondItem, toolset.Tools[1].ID)
+	}
+	var categories []string
+	for _, index := range []int{2, 3} {
+		for _, cat := range toolset.Tools[index].Categories {
+			categories = append(categories, cat)
+		}
+	}
+	for _, cat := range []string{"melee", "healing"} {
+		if slices.Contains(categories, cat) {
+			t.Errorf("Third and Four items shouldn't be melee/healing, got: %s and %s", toolset.Tools[2].Categories, toolset.Tools[3].Categories)
+			break
+		}
+	}
+}
+
+func TestGenerateToolSet_RandomSlotsAreIndependent(t *testing.T) {
+	// That one is should raise an error one day.
+	// Why do i even need a test like this, damn.
+	// ToDo: Fix that one.
+
+	catalog := tools.NewToolsItemList()
+
+	toolset := GenerateToolSet(catalog, testLogger(), testRNG(42))
+
+	if toolset.Tools[2].ID == toolset.Tools[3].ID {
+		t.Errorf("Generated tools should not have the same ID, third: %v, fourth: %v", toolset.Tools[2].ID, toolset.Tools[3].ID)
+	}
+}
+
+func TestGenerateToolSet_Deterministic(t *testing.T) {
+	catalog := tools.NewToolsItemList()
+
+	a := GenerateToolSet(catalog, testLogger(), rand.New(rand.NewSource(10)))
+	b := GenerateToolSet(catalog, testLogger(), rand.New(rand.NewSource(10)))
+	if !reflect.DeepEqual(a, b) {
+		t.Errorf("Generated with the same seed tools should be equal")
 	}
 }

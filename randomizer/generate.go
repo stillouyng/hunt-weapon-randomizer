@@ -1,6 +1,7 @@
 package randomizer
 
 import (
+	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"log/slog"
 	"math/rand"
@@ -56,7 +57,7 @@ func GenerateWeaponSet(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *
 		)
 		slotsLeft = slotsLeft - gun.Slots
 	}
-	var primaryGun, primaryAmmo, secondaryGun, secondaryAmmo interface{}
+	var primaryGun, primaryAmmo, secondaryGun, secondaryAmmo any
 
 	if len(loadout.Guns) > 0 {
 		primaryGun = loadout.Guns[0].GunID
@@ -77,12 +78,30 @@ func GenerateWeaponSet(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *
 	return loadout
 }
 
-//func GenerateToolSet(catalog tools.ToolCatalog, logger *slog.Logger, rng *rand.Rand) tools.Set {
-//	logger.Debug("--------------------------------")
-//	logger.Debug("Tool generator started.")
-//
-//	// So, tools:
-//	// First item is melee.
-//	// Second one is for aid.
-//	// Third & Fourth are random.
-//}
+func GenerateToolSet(catalog tools.ToolCatalog, logger *slog.Logger, rng *rand.Rand) tools.Set {
+	logger.Debug("--------------------------------")
+	logger.Debug("Tool generator started.")
+
+	// So, tools:
+	// First item is melee.
+	// Second one is for aid.
+	// Third & Fourth are random.
+	toolSet := tools.Set{
+		Tools: []tools.ToolPick{
+			RandomToolByMeta(catalog, rng, "melee"),
+			RandomToolByMeta(catalog, rng, "heal"),
+			RandomToolExcept(catalog, rng, []string{"heal", "melee"}),
+			RandomToolExcept(catalog, rng, []string{"heal", "melee"}),
+		},
+	}
+
+	logger.Debug(
+		"Tools generator finished: ",
+		"tool_1", toolSet.Tools[0].ID,
+		"tool_2", toolSet.Tools[1].ID,
+		"tool_3", toolSet.Tools[2].ID,
+		"tool_4", toolSet.Tools[3].ID,
+	)
+
+	return toolSet
+}
