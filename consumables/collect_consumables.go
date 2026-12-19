@@ -1,16 +1,20 @@
 package consumables
 
+import "slices"
+
 func CollectConsumables() ConsumableCatalog {
 	return ConsumableCatalog{
-		Categories: consumablesCategoryRegistry,
+		Items: consumablesCategoryRegistry,
 	}
 }
 
 func (c ConsumableCatalog) AllConsumableCategories() []string {
-	var categories = make([]string, 0, len(c.Categories))
+	var items = make([]string, 0, len(c.Items))
 
-	for _, category := range c.Categories {
-		categories = append(categories, category.ID)
+	for _, item := range c.Items {
+		if !slices.Contains(items, item.Category.ID) {
+			items = append(items, item.Category.ID)
+		}
 	}
-	return categories
+	return items
 }

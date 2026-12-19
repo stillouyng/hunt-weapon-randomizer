@@ -1,16 +1,16 @@
 package consumables
 
-type Item struct {
+type Category struct {
 	ID string
 }
 
-type Category struct {
-	ID    string
-	Items []Item
+type Item struct {
+	ID       string
+	Category Category
 }
 
 type ConsumableCatalog struct {
-	Categories []Category
+	Items []Item
 }
 
 type ConsumablePick struct {
