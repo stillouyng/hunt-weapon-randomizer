@@ -16,7 +16,7 @@ var (
 	toolsByID map[string]tools.Item
 
 	consumablesOnce sync.Once
-	consumablesByID map[string]string
+	consumablesByID map[string]consumables.Item
 )
 
 func weaponsIndex() map[string]weapons.Gun {
@@ -43,14 +43,12 @@ func toolIndex() map[string]tools.Item {
 	return toolsByID
 }
 
-func consumableIndex() map[string]string {
+func consumableIndex() map[string]consumables.Item {
 	consumablesOnce.Do(func() {
-		family := consumables.CollectConsumables()
-		var consumablesByID map[string]string
-		for _, cat := range family.Categories {
-			for _, it := range cat.Items {
-				consumablesByID[it.ID] = cat.ID
-			}
+		cons := consumables.CollectConsumables()
+		var consumablesByID map[string]consumables.Item
+		for _, it := range cons.Items {
+			consumablesByID[it.ID] = it
 		}
 	})
 	return consumablesByID
@@ -88,7 +86,7 @@ func GetToolByID(id string) tools.ToolPick {
 func GetConsumableByID(id string) consumables.ConsumablePick {
 	it, _ := consumableIndex()[id]
 	return consumables.ConsumablePick{
-		ID:       id,
-		Category: it,
+		ID:       it.ID,
+		Category: it.Category.ID,
 	}
 }
