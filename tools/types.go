@@ -4,9 +4,14 @@ type Category struct {
 	ID string
 }
 
+type MetaInfo struct {
+	Type string
+}
+
 type Item struct {
 	ID         string
 	Categories []Category
+	Meta       MetaInfo
 }
 
 type ToolCatalog struct {
