@@ -1,7 +1,7 @@
 package consumables
 
-var consumablesCategoryRegistry []Category
+var consumablesCategoryRegistry []Item
 
-func RegisterConsumableCategory(family Category) {
-	consumablesCategoryRegistry = append(consumablesCategoryRegistry, family)
+func RegisterConsumableCategory(items []Item) {
+	consumablesCategoryRegistry = append(consumablesCategoryRegistry, items...)
 }

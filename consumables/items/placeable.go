@@ -6,14 +6,26 @@ func init() {
 	consumables.RegisterConsumableCategory(NewPlaceableCategory())
 }
 
-func NewPlaceableCategory() consumables.Category {
-	return consumables.Category{
+func NewPlaceableCategory() []consumables.Item {
+	category := consumables.Category{
 		ID: "placeable",
-		Items: []consumables.Item{
-			{ID: "dark_dynamite_satchel"},
-			{ID: "ammo_box"},
-			{ID: "tool_box"},
-			{ID: "medical_pack"},
+	}
+	return []consumables.Item{
+		{
+			ID:       "dark_dynamite_satchel",
+			Category: category,
+		},
+		{
+			ID:       "ammo_box",
+			Category: category,
+		},
+		{
+			ID:       "tool_box",
+			Category: category,
+		},
+		{
+			ID:       "medical_pack",
+			Category: category,
 		},
 	}
 }

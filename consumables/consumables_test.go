@@ -7,9 +7,9 @@ import (
 
 func TestAllCategoryNames(t *testing.T) {
 	catalog := ConsumableCatalog{
-		Categories: []Category{
-			{ID: "throwable"},
-			{ID: "placeable"},
+		Items: []Item{
+			{ID: "item_1", Category: Category{ID: "throwable"}},
+			{ID: "item_2", Category: Category{ID: "placeable"}},
 		},
 	}
 
