@@ -9,12 +9,18 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "throwable"},
 					{ID: "noise"},
 				},
+				Meta: MetaInfo{
+					Type: "decoy",
+				},
 			},
 			{
 				ID: "decoy",
 				Categories: []Category{
 					{ID: "throwable"},
 					{ID: "noise"},
+				},
+				Meta: MetaInfo{
+					Type: "decoy",
 				},
 			},
 			{
@@ -23,11 +29,17 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "throwable"},
 					{ID: "noise"},
 				},
+				Meta: MetaInfo{
+					Type: "decoy",
+				},
 			},
 			{
 				ID: "first_aid_kit",
 				Categories: []Category{
 					{ID: "healing"},
+				},
+				Meta: MetaInfo{
+					Type: "heal",
 				},
 			},
 			{
@@ -36,6 +48,9 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "fire"},
 					{ID: "light"},
 					{ID: "vision"},
+				},
+				Meta: MetaInfo{
+					Type: "fire",
 				},
 			},
 			{
@@ -46,11 +61,17 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "light"},
 					{ID: "vision"},
 				},
+				Meta: MetaInfo{
+					Type: "fire",
+				},
 			},
 			{
 				ID: "duster",
 				Categories: []Category{
 					{ID: "melee"},
+				},
+				Meta: MetaInfo{
+					Type: "melee",
 				},
 			},
 			{
@@ -59,6 +80,9 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "rending"},
 					{ID: "melee"},
 				},
+				Meta: MetaInfo{
+					Type: "melee",
+				},
 			},
 			{
 				ID: "knife",
@@ -66,11 +90,17 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "rending"},
 					{ID: "melee"},
 				},
+				Meta: MetaInfo{
+					Type: "melee",
+				},
 			},
 			{
 				ID: "knuckle_knife",
 				Categories: []Category{
 					{ID: "melee"},
+				},
+				Meta: MetaInfo{
+					Type: "melee",
 				},
 			},
 			{
@@ -79,12 +109,18 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "throwable"},
 					{ID: "rending"},
 				},
+				Meta: MetaInfo{
+					Type: "melee",
+				},
 			},
 			{
 				ID: "throwing_knife",
 				Categories: []Category{
 					{ID: "throwable"},
 					{ID: "rending"},
+				},
+				Meta: MetaInfo{
+					Type: "melee",
 				},
 			},
 			{
@@ -93,11 +129,17 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "throwable"},
 					{ID: "rending"},
 				},
+				Meta: MetaInfo{
+					Type: "melee",
+				},
 			},
 			{
 				ID: "derringer_pennyshot",
 				Categories: []Category{
 					{ID: "penny_shot_ammo"},
+				},
+				Meta: MetaInfo{
+					Type: "gun",
 				},
 			},
 			{
@@ -105,11 +147,17 @@ func NewToolsItemList() ToolCatalog {
 				Categories: []Category{
 					{ID: "derringer_ammo"},
 				},
+				Meta: MetaInfo{
+					Type: "gun",
+				},
 			},
 			{
 				ID: "long_derringer",
 				Categories: []Category{
 					{ID: "long_ammo"},
+				},
+				Meta: MetaInfo{
+					Type: "gun",
 				},
 			},
 			{
@@ -120,12 +168,18 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "fire"},
 					{ID: "light"},
 				},
+				Meta: MetaInfo{
+					Type: "trap",
+				},
 			},
 			{
 				ID: "concertina_trip_mine",
 				Categories: []Category{
 					{ID: "placeable"},
 					{ID: "rending"},
+				},
+				Meta: MetaInfo{
+					Type: "trap",
 				},
 			},
 			{
@@ -134,6 +188,9 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "placeable"},
 					{ID: "poison"},
 				},
+				Meta: MetaInfo{
+					Type: "trap",
+				},
 			},
 			{
 				ID: "bear_trap",
@@ -141,17 +198,26 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "placeable"},
 					{ID: "rending"},
 				},
+				Meta: MetaInfo{
+					Type: "trap",
+				},
 			},
 			{
 				ID: "choke_bomb",
 				Categories: []Category{
 					{ID: "throwable"},
 				},
+				Meta: MetaInfo{
+					Type: "choke",
+				},
 			},
 			{
 				ID: "spyglass",
 				Categories: []Category{
 					{ID: "unknown"},
+				},
+				Meta: MetaInfo{
+					Type: "spyglass",
 				},
 			},
 		},
