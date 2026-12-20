@@ -1,6 +1,7 @@
 package randomizer
 
 import (
+	"hunt-showdown/consumables"
 	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"math/rand"
@@ -65,5 +66,13 @@ func RandomToolExcept(t tools.ToolCatalog, rng *rand.Rand, exceptMeta []string) 
 	return tools.ToolPick{
 		ID:         availableItems[index].ID,
 		Categories: categories,
+	}
+}
+
+func RandomConsumable(c consumables.ConsumableCatalog, rng *rand.Rand) consumables.ConsumablePick {
+	index := rng.Intn(len(c.Items))
+	return consumables.ConsumablePick{
+		ID:       c.Items[index].ID,
+		Category: c.Items[index].Category.ID,
 	}
 }

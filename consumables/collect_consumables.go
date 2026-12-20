@@ -1,6 +1,8 @@
 package consumables
 
-import "slices"
+import (
+	"slices"
+)
 
 func CollectConsumables() ConsumableCatalog {
 	return ConsumableCatalog{

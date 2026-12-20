@@ -1,6 +1,7 @@
 package randomizer
 
 import (
+	"hunt-showdown/consumables"
 	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"log/slog"
@@ -104,4 +105,29 @@ func GenerateToolSet(catalog tools.ToolCatalog, logger *slog.Logger, rng *rand.R
 	)
 
 	return toolSet
+}
+
+func GenerateConsumableSet(catalog consumables.ConsumableCatalog, logger *slog.Logger, rng *rand.Rand) consumables.Set {
+	logger.Debug("--------------------------------")
+	logger.Debug("Consumable generator started.")
+
+	// Rules
+	// We can't take more than 4 items from the same category.
+	// It's not important rn since we separate tools and consumables.
+
+	var cons []consumables.ConsumablePick
+	for range 4 {
+		cons = append(cons, RandomConsumable(catalog, rng))
+	}
+	consSet := consumables.Set{
+		Consumables: cons,
+	}
+	logger.Debug(
+		"Consumable generator finished: ",
+		"consumable_1", consSet.Consumables[0],
+		"consumable_2", consSet.Consumables[1],
+		"consumable_3", consSet.Consumables[2],
+		"consumable_4", consSet.Consumables[3],
+	)
+	return consSet
 }

@@ -1,6 +1,8 @@
 package randomizer
 
 import (
+	"fmt"
+	"hunt-showdown/consumables"
 	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"io"
@@ -380,9 +382,44 @@ func TestGenerateToolSet_RandomSlotsAreIndependent(t *testing.T) {
 func TestGenerateToolSet_Deterministic(t *testing.T) {
 	catalog := tools.NewToolsItemList()
 
-	a := GenerateToolSet(catalog, testLogger(), rand.New(rand.NewSource(10)))
-	b := GenerateToolSet(catalog, testLogger(), rand.New(rand.NewSource(10)))
+	a := GenerateToolSet(catalog, testLogger(), testRNG(10))
+	b := GenerateToolSet(catalog, testLogger(), testRNG(10))
 	if !reflect.DeepEqual(a, b) {
 		t.Errorf("Generated with the same seed tools should be equal")
+	}
+}
+
+func TestGenerateConsumables_ExactFour(t *testing.T) {
+	catalog := consumables.ConsumableCatalog{
+		Items: []consumables.Item{
+			{
+				ID:       "dark_dynamite_satchel",
+				Category: consumables.Category{ID: "melee"},
+			},
+			{
+				ID:       "ammo_box",
+				Category: consumables.Category{ID: "cat2"},
+			},
+			{
+				ID:       "tool_box",
+				Category: consumables.Category{ID: "car3"},
+			},
+			{
+				ID:       "medical_pack",
+				Category: consumables.Category{ID: "cat4"},
+			},
+			{
+				ID:       "random_stuff",
+				Category: consumables.Category{ID: "cat5"},
+			},
+		},
+	}
+
+	consSet := GenerateConsumableSet(catalog, testLogger(), testRNG(42))
+	want := 4
+	got := len(consSet.Consumables)
+	fmt.Printf("Got: %v", consSet)
+	if want != got {
+		t.Errorf("expected %d consumables, got %d", want, got)
 	}
 }
