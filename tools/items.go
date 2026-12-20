@@ -47,7 +47,6 @@ func NewToolsItemList() ToolCatalog {
 				Categories: []Category{
 					{ID: "fire"},
 					{ID: "light"},
-					{ID: "vision"},
 				},
 				Meta: MetaInfo{
 					Type: "fire",
@@ -59,7 +58,6 @@ func NewToolsItemList() ToolCatalog {
 					{ID: "throwable"},
 					{ID: "fire"},
 					{ID: "light"},
-					{ID: "vision"},
 				},
 				Meta: MetaInfo{
 					Type: "fire",
@@ -214,7 +212,7 @@ func NewToolsItemList() ToolCatalog {
 			{
 				ID: "spyglass",
 				Categories: []Category{
-					{ID: "unknown"},
+					{ID: "empty"},
 				},
 				Meta: MetaInfo{
 					Type: "spyglass",

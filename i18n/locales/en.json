@@ -11,7 +11,9 @@
     "back_button": "Back",
     "random_button": "Let's roll!",
     "primary": "Primary",
-    "secondary": "Secondary"
+    "secondary": "Secondary",
+    "tools": "Tools",
+    "consumables": "Consumables"
   },
   "weapons": {
     "families": {
@@ -288,7 +290,7 @@
     "categories": {
       "throwable": "Throwable",
       "placeable": "Placeable",
-      "shots": "Shots",
+      "shot": "Shot",
       "tarot": "Tarot"
     },
     "items": {
@@ -350,6 +352,29 @@
       "traps": "Traps",
       "others": "Others"
     },
-    "items": {}
+    "items": {
+      "first_aid_kit": "First aid kit",
+      "flare_pistol": "Flare pistol",
+      "duster": "Duster",
+      "heavy_knife": "Heavy knife",
+      "knife": "Knife",
+      "knuckle_knife": "Knuckle knife",
+      "throwing_knife": "Throwing knife",
+      "throwing_axe": "Throwing axe",
+      "throwing_spear": "Throwing spear",
+      "derringer_pennyshot": "Derringer pennyshot",
+      "quad_derringer": "Quad derringer",
+      "long_derringer": "Long derringer",
+      "alert_trip_mine": "Alert trip mine",
+      "concertina_trip_mine": "Concertina trip mine",
+      "poison_trip_mine": "Poison trip mine",
+      "bear_trap": "Bear trap",
+      "choke_bomb": "Choke bomb",
+      "spyglass": "Spyglass",
+      "blank_fire_decoy": "Blank fire decoy",
+      "decoy": "Decoy",
+      "decoy_fuse": "Decoy fuse",
+      "fusee": "Fusee"
+    }
   }
 }

@@ -8,6 +8,8 @@ const (
 	MessageChooseLang     MessageText = "choose_language"
 	MessagePrimary        MessageText = "primary"
 	MessageSecondary      MessageText = "secondary"
+	MessageTools          MessageText = "tools"
+	MessageConsumables    MessageText = "consumables"
 	MessageRandomButton   MessageText = "random_button"
 	MessageSettingsButton MessageText = "settings_button"
 	MessageLanguageButton MessageText = "language_button"

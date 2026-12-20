@@ -4,6 +4,9 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"hunt-showdown/consumables"
+	loadout2 "hunt-showdown/loadout"
+	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"io/fs"
 	"path"
@@ -67,6 +70,22 @@ func (t *Translator) ammoType(lang, id string) string {
 	return t.lookup(lang, func(l Locale) map[string]string { return l.Weapons.Ammo.Type }, id)
 }
 
+func (t *Translator) tool(lang, id string) string {
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Tools.Items }, id)
+}
+
+func (t *Translator) toolCategory(lang, id string) string {
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Tools.Families }, id)
+}
+
+func (t *Translator) consumable(lang, id string) string {
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Consumables.Items }, id)
+}
+
+func (t *Translator) consumableCategory(lang, id string) string {
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Consumables.Categories }, id)
+}
+
 func (t *Translator) gun(lang string, g weapons.GunPick) LocalizedGun {
 	out := LocalizedGun{
 		Family: t.family(lang, g.FamilyID),
@@ -82,15 +101,49 @@ func (t *Translator) gun(lang string, g weapons.GunPick) LocalizedGun {
 	return out
 }
 
+func (t *Translator) tools(lang string, tools tools.Set) []LocalizedTool {
+	var translatedTools []LocalizedTool
+	for _, tool := range tools.Tools {
+		var categories []string
+		for _, cat := range tool.Categories {
+			categories = append(categories, t.toolCategory(lang, cat))
+		}
+		out := LocalizedTool{
+			Tool:     t.tool(lang, tool.ID),
+			Category: categories,
+		}
+		translatedTools = append(translatedTools, out)
+	}
+	return translatedTools
+}
+
+func (t *Translator) consumables(lang string, c consumables.Set) []LocalizedConsumable {
+	var translatedConsumables []LocalizedConsumable
+	for _, consumable := range c.Consumables {
+		out := LocalizedConsumable{
+			Consumable: t.consumable(lang, consumable.ID),
+			Category:   t.consumableCategory(lang, consumable.Category),
+		}
+		translatedConsumables = append(translatedConsumables, out)
+	}
+	return translatedConsumables
+}
+
 func (t *Translator) UI(lang, key string) string {
 	return t.lookup(lang, func(l Locale) map[string]string { return l.UI }, key)
 }
 
-func (t *Translator) Translate(l weapons.Set, lang string) LocalizedLoadout {
-	return LocalizedLoadout{
-		Primary:   t.gun(lang, l.Guns[0]),
-		Secondary: t.gun(lang, l.Guns[1]),
+func (t *Translator) Translate(l loadout2.Loadout, lang string) LocalizedLoadout {
+
+	localized := LocalizedLoadout{
+		Primary:     t.gun(lang, l.Weapons.Guns[0]),
+		Tools:       t.tools(lang, l.Tools),
+		Consumables: t.consumables(lang, l.Consumables),
 	}
+	if len(l.Weapons.Guns) > 1 {
+		localized.Secondary = t.gun(lang, l.Weapons.Guns[1])
+	}
+	return localized
 }
 
 func (t *Translator) Has(lang string) bool { _, ok := t.locales[lang]; return ok }

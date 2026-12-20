@@ -1,8 +1,10 @@
 package bot
 
 import (
+	"hunt-showdown/consumables"
 	"hunt-showdown/i18n"
-	"hunt-showdown/randomizer"
+	loadout2 "hunt-showdown/loadout"
+	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	"log/slog"
 	"math/rand"
@@ -15,11 +17,13 @@ import (
 )
 
 type Handlers struct {
-	bot     *telego.Bot
-	tr      *i18n.Translator
-	users   UserStore
-	catalog weapons.WeaponCatalog
-	logger  *slog.Logger
+	bot    *telego.Bot
+	tr     *i18n.Translator
+	users  UserStore
+	wc     weapons.WeaponCatalog
+	tc     tools.ToolCatalog
+	cc     consumables.ConsumableCatalog
+	logger *slog.Logger
 }
 
 func (h *Handlers) lang(userID int64) string {
@@ -90,10 +94,12 @@ func (h *Handlers) Back(ctx *th.Context, u telego.Update) error {
 func (h *Handlers) Random(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
 	lang := h.lang(cq.From.ID)
-	catalog := h.catalog
+	wc := h.wc
+	tc := h.tc
+	cc := h.cc
 	logger := h.logger
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
-	loadout := randomizer.GenerateWeaponSet(catalog, logger, rng)
+	loadout := loadout2.GenerateLoadout(wc, tc, cc, logger, rng)
 	text := formatLoadout(h.tr, lang, h.tr.Translate(loadout, lang))
 
 	return h.edit(ctx, cq, text, mainMenu(h.tr, lang))

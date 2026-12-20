@@ -3,8 +3,11 @@ package main
 import (
 	"context"
 	"hunt-showdown/bot"
+	"hunt-showdown/consumables"
+	_ "hunt-showdown/consumables/items"
 	"hunt-showdown/i18n"
 	_ "hunt-showdown/i18n"
+	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
 	_ "hunt-showdown/weapons/families"
 	"log/slog"
@@ -34,8 +37,11 @@ func main() {
 	defer stop()
 
 	tr, _ := i18n.New("en")
-	catalog := weapons.CollectWeapons()
-	if err := bot.Run(ctx, os.Getenv("TG_TOKEN"), tr, catalog, logger); err != nil {
+	wc := weapons.CollectWeapons()
+	tc := tools.CollectTools()
+	cc := consumables.CollectConsumables()
+
+	if err := bot.Run(ctx, os.Getenv("TG_TOKEN"), tr, wc, tc, cc, logger); err != nil {
 		logger.Error(
 			"Fatal error",
 			"description", err,

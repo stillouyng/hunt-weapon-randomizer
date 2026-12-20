@@ -11,9 +11,21 @@ type LocalizedGun struct {
 	Ammo   []LocalizedAmmo
 }
 
+type LocalizedTool struct {
+	Tool     string
+	Category []string
+}
+
+type LocalizedConsumable struct {
+	Consumable string
+	Category   string
+}
+
 type LocalizedLoadout struct {
-	Primary   LocalizedGun
-	Secondary LocalizedGun
+	Primary     LocalizedGun
+	Secondary   LocalizedGun
+	Tools       []LocalizedTool
+	Consumables []LocalizedConsumable
 }
 
 type AmmoNames struct {
@@ -27,11 +39,23 @@ type WeaponsLocale struct {
 	Ammo     AmmoNames         `json:"ammo"`
 }
 
+type ToolsLocale struct {
+	Families map[string]string `json:"families"`
+	Items    map[string]string `json:"items"`
+}
+
+type ConsumablesLocale struct {
+	Categories map[string]string `json:"categories"`
+	Items      map[string]string `json:"items"`
+}
+
 type Locale struct {
-	Name    string
-	Emoji   string
-	UI      map[string]string `json:"ui"`
-	Weapons WeaponsLocale
+	Name        string
+	Emoji       string
+	UI          map[string]string `json:"ui"`
+	Weapons     WeaponsLocale
+	Tools       ToolsLocale
+	Consumables ConsumablesLocale
 }
 
 type Translator struct {

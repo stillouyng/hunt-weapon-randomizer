@@ -11,7 +11,9 @@
     "language_button": "Выбор языка",
     "back_button": "Назад",
     "primary": "Первичное",
-    "secondary": "Вторичное"
+    "secondary": "Вторичное",
+    "tools": "Приспособления",
+    "consumables": "Расходники"
   },
   "weapons": {
     "families": {
@@ -250,7 +252,7 @@
     "categories": {
       "throwable": "Бросаемое",
       "placeable": "Размещаемое",
-      "shots": "Шприцы",
+      "shot": "Шприц",
       "tarot": "Карта таро"
     },
     "items": {
@@ -299,6 +301,47 @@
       "flash_bomb": "Световая граната",
       "hive_bomb": "Бомба «Улей»",
       "poison_bomb": "Граната с ядом"
+    }
+  },
+  "tools":  {
+    "families": {
+      "throwable": "Бросаемое",
+      "noise": "Создает шум",
+      "healing": "Лекарство",
+      "fire": "Огонь",
+      "light": "Источник света",
+      "melee": "Ближний бой",
+      "rending": "Рубящий урон",
+      "penny_shot_ammo": "Боеприпасы с монетами",
+      "derringer_ammo": "Боеприпасы Derringer",
+      "long_ammo": "Крупнокалиберные боеприпасы",
+      "placeable": "Размещаемое",
+      "poison": "Яд",
+      "empty": "Без категории"
+    },
+    "items": {
+      "first_aid_kit": "Набор первой помощи",
+      "flare_pistol": "Сигнальный пистолет",
+      "duster": "Кастет",
+      "heavy_knife": "Большой нож",
+      "knife": "Нож",
+      "knuckle_knife": "Нож-кастет",
+      "throwing_knife": "Метательные ножи",
+      "throwing_axe": "Метательные топоры",
+      "throwing_spear": "Дротик",
+      "derringer_pennyshot": "Derringer (боеприпасы с моентами)",
+      "quad_derringer": "Четырехзарядный Derringer",
+      "long_derringer": "Крупнокалиберный Derringer",
+      "alert_trip_mine": "Сигнальная ловушка",
+      "concertina_trip_mine": "Ловушка с колючей проволокой",
+      "poison_trip_mine": "Мина-ловушка с ядом",
+      "bear_trap": "Медвежьи капканы",
+      "choke_bomb": "Удушающая бомба",
+      "spyglass": "Подзорная труба",
+      "blank_fire_decoy": "обманки с бездымным порохом",
+      "decoy": "Обманки",
+      "decoy_fuse": "Фитили-обманки",
+      "fusee": "Сигнальные факелы"
     }
   }
 }
