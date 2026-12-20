@@ -15,7 +15,7 @@ type Loadout struct {
 	Consumables consumables.Set
 }
 
-func generateLoadout(cw weapons.WeaponCatalog, ct tools.ToolCatalog, cc consumables.ConsumableCatalog, logger *slog.Logger, rng *rand.Rand) Loadout {
+func GenerateLoadout(cw weapons.WeaponCatalog, ct tools.ToolCatalog, cc consumables.ConsumableCatalog, logger *slog.Logger, rng *rand.Rand) Loadout {
 	return Loadout{
 		Weapons:     randomizer.GenerateWeaponSet(cw, logger, rng),
 		Tools:       randomizer.GenerateToolSet(ct, logger, rng),
