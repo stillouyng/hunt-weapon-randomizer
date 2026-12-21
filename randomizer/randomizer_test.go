@@ -348,7 +348,7 @@ func TestGenerateToolSet_OneMelee(t *testing.T) {
 	catalog := tools.NewToolsItemList()
 
 	toolset := GenerateToolSet(catalog, true, true, testLogger(), testRNG(43))
-	want := "throwing_spear"
+	want := "heavy_knife"
 	got := toolset.Tools[0].ID
 
 	if want != got {
@@ -373,7 +373,7 @@ func TestGenerateToolSet_PositionsRespectMeta(t *testing.T) {
 
 	toolset := GenerateToolSet(catalog, true, true, testLogger(), testRNG(43))
 
-	firstItem := "throwing_spear"
+	firstItem := "heavy_knife"
 	secondItem := "first_aid_kit"
 
 	if firstItem != toolset.Tools[0].ID {

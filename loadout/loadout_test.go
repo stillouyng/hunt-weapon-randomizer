@@ -1,6 +1,7 @@
 package loadout
 
 import (
+	"hunt-showdown/bot_types"
 	"hunt-showdown/consumables"
 	"hunt-showdown/tools"
 	"hunt-showdown/weapons"
@@ -156,7 +157,7 @@ func TestLoadoutGeneration(t *testing.T) {
 		},
 	}
 
-	loadout := GenerateLoadout(cw, ct, cc, testLogger(), testRNG(40))
+	loadout := GenerateLoadout(cw, ct, cc, bot_types.UserGenerationConfig{Knife: true, FirstAid: true, Quartermaster: false}, testLogger(), testRNG(40))
 
 	wantWeapons := 2
 	gotWeapons := len(loadout.Weapons.Guns)
@@ -172,7 +173,7 @@ func TestLoadoutGeneration(t *testing.T) {
 		t.Errorf("Want %d tools, got %d", wantTools, gotTools)
 	}
 
-	if loadout.Tools.Tools[0].ID != "knife" {
+	if loadout.Tools.Tools[0].ID != "throwing_knife" {
 		t.Errorf("Want melee as first tool, got %v", loadout.Tools.Tools[0].ID)
 	}
 
