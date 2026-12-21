@@ -346,14 +346,19 @@
   },
   "tools": {
     "families": {
-      "distraction": "Distraction",
+      "throwable": "Throwable",
+      "noise": "Noise",
       "healing": "Healing",
-      "fire_light": "Fire/Light",
+      "fire": "Fire",
+      "light": "Light",
       "melee": "Melee",
-      "throwable_melee": "Throwable Melee",
-      "pocket_pistols": "Pocket Pistols",
-      "traps": "Traps",
-      "others": "Others"
+      "rending": "Rending",
+      "penny_shot_ammo": "Penny shot",
+      "derringer_ammo": "Derringer ammo",
+      "long_ammo": "Long ammo",
+      "placeable": "Placeable",
+      "poison": "Poison",
+      "empty": "Empty"
     },
     "items": {
       "first_aid_kit": "First aid kit",

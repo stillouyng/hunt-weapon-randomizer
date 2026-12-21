@@ -3,3 +3,4 @@ Completed: Implement the quartermaster trait.
 Completed: Implement the ability to avoid the knife/first_aid_kit necessity generation.
 TODO: Fill & implement the presets choosing.
 TODO: Merge the tools&consumables.
+TODO: Some kind of history?
