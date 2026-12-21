@@ -33,6 +33,13 @@ func (h *Handlers) lang(userID int64) string {
 	return h.tr.Default()
 }
 
+func (h *Handlers) config(userID int64) UserGenerationConfig {
+	if c, ok := h.users.Config(userID); ok {
+		return c
+	}
+	return DefaultUserGenerationConfig()
+}
+
 func (h *Handlers) message(lang string, key MessageText) string {
 	return h.tr.UI(lang, string(key))
 }
@@ -68,6 +75,22 @@ func (h *Handlers) SetLang(ctx *th.Context, u telego.Update) error {
 	return h.edit(ctx, cq, h.message(code, MessageMainMenu), mainMenu(h.tr, code))
 }
 
+func (h *Handlers) SetConfig(ctx *th.Context, u telego.Update) error {
+	cq := u.CallbackQuery
+	updatedField := strings.TrimPrefix(cq.Data, "settings:config:")
+	switch updatedField {
+	case "1", "knife_needed":
+		h.users.SwitchConfigKnife(cq.From.ID)
+	case "2", "aid_needed":
+		h.users.SwitchConfigAid(cq.From.ID)
+	case "3", "quartermaster":
+		h.users.SwitchConfigQuartermaster(cq.From.ID)
+	}
+	lang := h.lang(cq.From.ID)
+	config := h.config(cq.From.ID)
+	return h.edit(ctx, cq, h.message(lang, MessageSettings), settingsMenu(h.tr, config, lang))
+}
+
 func (h *Handlers) Menu(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
 	lang := h.lang(cq.From.ID)
@@ -77,7 +100,8 @@ func (h *Handlers) Menu(ctx *th.Context, u telego.Update) error {
 func (h *Handlers) Settings(ctx *th.Context, u telego.Update) error {
 	cq := u.CallbackQuery
 	lang := h.lang(cq.From.ID)
-	return h.edit(ctx, cq, h.message(lang, MessageSettings), settingsMenu(h.tr, lang))
+	config := h.config(cq.From.ID)
+	return h.edit(ctx, cq, h.message(lang, MessageSettings), settingsMenu(h.tr, config, lang))
 }
 
 func (h *Handlers) ChooseLang(ctx *th.Context, u telego.Update) error {

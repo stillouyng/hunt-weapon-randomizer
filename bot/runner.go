@@ -37,6 +37,7 @@ func Run(ctx context.Context, token string, tr *i18n.Translator, wc weapons.Weap
 	bh.Handle(h.Menu, th.CallbackDataEqual("menu:main"))
 	bh.Handle(h.ChooseLang, th.CallbackDataEqual("settings:lang"))
 	bh.Handle(h.Back, th.CallbackDataEqual("settings:back"))
+	bh.Handle(h.SetConfig, th.CallbackDataContains("settings:config"))
 
 	go func() {
 		<-ctx.Done()
