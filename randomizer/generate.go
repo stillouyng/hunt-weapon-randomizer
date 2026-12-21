@@ -8,13 +8,15 @@ import (
 	"math/rand"
 )
 
-func GenerateWeaponSet(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *rand.Rand) weapons.Set {
+func GenerateWeaponSet(catalog weapons.WeaponCatalog, qm bool, logger *slog.Logger, rng *rand.Rand) weapons.Set {
 
-	const MaxSize int = 5 // That one is about to be changed as soon as we handle the "Quartermaster" trait.
-
+	maxSize := 5
+	if qm {
+		maxSize = 6
+	}
 	loadout := weapons.Set{}
 
-	slotsLeft := MaxSize
+	slotsLeft := maxSize
 
 	for i := range 2 {
 		logger.Debug(
@@ -79,26 +81,50 @@ func GenerateWeaponSet(catalog weapons.WeaponCatalog, logger *slog.Logger, rng *
 	return loadout
 }
 
-func GenerateToolSet(catalog tools.ToolCatalog, logger *slog.Logger, rng *rand.Rand) tools.Set {
+func GenerateToolSet(catalog tools.ToolCatalog, knifeNeeded bool, aidNeeded bool, logger *slog.Logger, rng *rand.Rand) tools.Set {
 	logger.Debug("--------------------------------")
 	logger.Debug("Tool generator started.")
 
 	// So, tools:
-	// First item is melee.
-	// Second one is for aid.
-	// Third & Fourth are random.
-	config := exceptConfig{
-		Meta: []string{"heal", "melee"},
+	// First item is melee (if config.Knife is true)
+	// Second one is for aid (if config.FirstAid is true)
+	// Third & Fourth are random
+	var firstItem tools.ToolPick
+	var secondItem tools.ToolPick
+	var thirdItem tools.ToolPick
+	var fourthItem tools.ToolPick
+	var config exceptConfig
+
+	if knifeNeeded {
+		firstItem = RandomToolByMeta(catalog, rng, "melee")
+	} else {
+		firstItem = RandomTool(catalog, rng)
 	}
-	thirdItem := RandomToolExcept(catalog, rng, config)
+	config.Items = []string{firstItem.ID}
+
+	if aidNeeded {
+		if firstItem.ID != "first_aid_kit" {
+			secondItem = RandomToolByMeta(catalog, rng, "heal")
+			config.Meta = []string{"heal"}
+		} else {
+			secondItem = RandomToolExcept(catalog, rng, config)
+		}
+	} else {
+		secondItem = RandomToolExcept(catalog, rng, config)
+	}
+	config.Items = append(config.Items, secondItem.ID)
+
+	thirdItem = RandomToolExcept(catalog, rng, config)
 	config.Items = []string{thirdItem.ID}
+
+	fourthItem = RandomToolExcept(catalog, rng, config)
 
 	toolSet := tools.Set{
 		Tools: []tools.ToolPick{
-			RandomToolByMeta(catalog, rng, "melee"),
-			RandomToolByMeta(catalog, rng, "heal"),
+			firstItem,
+			secondItem,
 			thirdItem,
-			RandomToolExcept(catalog, rng, config),
+			fourthItem,
 		},
 	}
 

@@ -42,6 +42,22 @@ func RandomGunAmmo(g weapons.Gun, rng *rand.Rand) []weapons.AmmoPick {
 	return ammo
 }
 
+func convertToolToToolPick(t tools.Item) tools.ToolPick {
+	categories := make([]string, 0, len(t.Categories))
+	for _, cat := range t.Categories {
+		categories = append(categories, cat.ID)
+	}
+	return tools.ToolPick{
+		ID:         t.ID,
+		Categories: categories,
+	}
+}
+
+func RandomTool(t tools.ToolCatalog, rng *rand.Rand) tools.ToolPick {
+	index := rng.Intn(len(t.Items))
+	return convertToolToToolPick(t.Items[index])
+}
+
 func RandomToolByMeta(t tools.ToolCatalog, rng *rand.Rand, metaID string) tools.ToolPick {
 	var toolsItems []tools.Item
 	for _, it := range t.Items {
@@ -50,14 +66,7 @@ func RandomToolByMeta(t tools.ToolCatalog, rng *rand.Rand, metaID string) tools.
 		}
 	}
 	index := rng.Intn(len(toolsItems))
-	var categories []string
-	for _, cat := range toolsItems[index].Categories {
-		categories = append(categories, cat.ID)
-	}
-	return tools.ToolPick{
-		ID:         toolsItems[index].ID,
-		Categories: categories,
-	}
+	return convertToolToToolPick(toolsItems[index])
 }
 
 func RandomToolExcept(t tools.ToolCatalog, rng *rand.Rand, config exceptConfig) tools.ToolPick {
@@ -73,14 +82,7 @@ func RandomToolExcept(t tools.ToolCatalog, rng *rand.Rand, config exceptConfig) 
 		}
 	}
 	index := rng.Intn(len(availableItems))
-	categories := make([]string, 0, len(availableItems[index].Categories))
-	for _, cat := range availableItems[index].Categories {
-		categories = append(categories, cat.ID)
-	}
-	return tools.ToolPick{
-		ID:         availableItems[index].ID,
-		Categories: categories,
-	}
+	return convertToolToToolPick(availableItems[index])
 }
 
 func RandomConsumable(c consumables.ConsumableCatalog, rng *rand.Rand) consumables.ConsumablePick {

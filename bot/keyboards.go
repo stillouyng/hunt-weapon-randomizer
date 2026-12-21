@@ -2,6 +2,7 @@ package bot
 
 import (
 	"fmt"
+	"hunt-showdown/bot_types"
 	"hunt-showdown/i18n"
 
 	"github.com/mymmrac/telego"
@@ -24,7 +25,7 @@ func mainMenu(tr *i18n.Translator, lang string) *telego.InlineKeyboardMarkup {
 		))
 }
 
-func settingsMenu(tr *i18n.Translator, config UserGenerationConfig, lang string) *telego.InlineKeyboardMarkup {
+func settingsMenu(tr *i18n.Translator, config bot_types.UserGenerationConfig, lang string) *telego.InlineKeyboardMarkup {
 	qmMessage := fmt.Sprintf("%s %s", checkbox(config.Quartermaster), tr.UI(lang, string(MessageQuarterMasterButton)))
 	knifeMessage := fmt.Sprintf("%s %s", checkbox(config.Knife), tr.UI(lang, string(MessageNeededKnifeButton)))
 	firstAidMessage := fmt.Sprintf("%s %s", checkbox(config.FirstAid), tr.UI(lang, string(MessageNeededAidButton)))

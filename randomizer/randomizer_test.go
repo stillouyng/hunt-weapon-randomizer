@@ -191,7 +191,7 @@ func TestGenerateLoadout(t *testing.T) {
 		},
 	}
 
-	got := GenerateWeaponSet(catalog, testLogger(), testRNG(42))
+	got := GenerateWeaponSet(catalog, false, testLogger(), testRNG(42))
 
 	if got.Guns[0].GunID == "" {
 		t.Fatal("expected a primary weapon")
@@ -217,7 +217,7 @@ func TestGenerateLoadout_RespectsSlotLimit(t *testing.T) {
 		},
 	}
 
-	got := GenerateWeaponSet(catalog, testLogger(), testRNG(42))
+	got := GenerateWeaponSet(catalog, false, testLogger(), testRNG(42))
 
 	slots := map[string]int{
 		"rifle_1": 2,
@@ -253,7 +253,7 @@ func TestGenerateLoadout_SlotsExhausted(t *testing.T) {
 		},
 	}
 
-	got := GenerateWeaponSet(catalog, testLogger(), testRNG(42))
+	got := GenerateWeaponSet(catalog, false, testLogger(), testRNG(42))
 
 	if len(got.Guns) < 0 {
 		t.Fatal("expected primary weapon")
@@ -286,12 +286,14 @@ func TestGenerateLoadout_Deterministic(t *testing.T) {
 
 	first := GenerateWeaponSet(
 		catalog,
+		false,
 		testLogger(),
 		testRNG(42),
 	)
 
 	second := GenerateWeaponSet(
 		catalog,
+		false,
 		testLogger(),
 		testRNG(42),
 	)
@@ -301,10 +303,39 @@ func TestGenerateLoadout_Deterministic(t *testing.T) {
 	}
 }
 
+func TestGenerateWeaponSet_GeneratesSixWithQm(t *testing.T) {
+	catalog := weapons.WeaponCatalog{
+		Families: []weapons.GunFamily{
+			{
+				ID: "rifles",
+				Variants: []weapons.Gun{
+					{ID: "rifle_1", Slots: 4},
+				},
+			},
+			{
+				ID: "pistols",
+				Variants: []weapons.Gun{
+					{ID: "pistol_1", Slots: 2},
+				},
+			},
+		},
+	}
+
+	weaponSet := GenerateWeaponSet(
+		catalog,
+		true,
+		testLogger(),
+		testRNG(42),
+	)
+	if len(weaponSet.Guns) < 2 {
+		t.Errorf("GenerateWeaponSet should handle the quartermaster trait.")
+	}
+}
+
 func TestGenerateToolSet_ExactlyFour(t *testing.T) {
 	catalog := tools.NewToolsItemList()
 
-	toolset := GenerateToolSet(catalog, testLogger(), testRNG(42))
+	toolset := GenerateToolSet(catalog, true, true, testLogger(), testRNG(42))
 
 	want := 4
 	got := len(toolset.Tools)
@@ -316,7 +347,7 @@ func TestGenerateToolSet_ExactlyFour(t *testing.T) {
 func TestGenerateToolSet_OneMelee(t *testing.T) {
 	catalog := tools.NewToolsItemList()
 
-	toolset := GenerateToolSet(catalog, testLogger(), testRNG(43))
+	toolset := GenerateToolSet(catalog, true, true, testLogger(), testRNG(43))
 	want := "throwing_spear"
 	got := toolset.Tools[0].ID
 
@@ -328,7 +359,7 @@ func TestGenerateToolSet_OneMelee(t *testing.T) {
 func TestGenerateToolSet_OneHealing(t *testing.T) {
 	catalog := tools.NewToolsItemList()
 
-	toolset := GenerateToolSet(catalog, testLogger(), testRNG(43))
+	toolset := GenerateToolSet(catalog, true, true, testLogger(), testRNG(43))
 	want := "healing"
 	got := toolset.Tools[1].Categories
 
@@ -340,7 +371,7 @@ func TestGenerateToolSet_OneHealing(t *testing.T) {
 func TestGenerateToolSet_PositionsRespectMeta(t *testing.T) {
 	catalog := tools.NewToolsItemList()
 
-	toolset := GenerateToolSet(catalog, testLogger(), testRNG(43))
+	toolset := GenerateToolSet(catalog, true, true, testLogger(), testRNG(43))
 
 	firstItem := "throwing_spear"
 	secondItem := "first_aid_kit"
@@ -369,7 +400,7 @@ func TestGenerateToolSet_RandomSlotsAreIndependent(t *testing.T) {
 
 	catalog := tools.NewToolsItemList()
 
-	toolset := GenerateToolSet(catalog, testLogger(), testRNG(42))
+	toolset := GenerateToolSet(catalog, true, true, testLogger(), testRNG(42))
 
 	if toolset.Tools[2].ID == toolset.Tools[3].ID {
 		t.Errorf("Generated tools should not have the same ID, third: %v, fourth: %v", toolset.Tools[2].ID, toolset.Tools[3].ID)
@@ -379,10 +410,31 @@ func TestGenerateToolSet_RandomSlotsAreIndependent(t *testing.T) {
 func TestGenerateToolSet_Deterministic(t *testing.T) {
 	catalog := tools.NewToolsItemList()
 
-	a := GenerateToolSet(catalog, testLogger(), testRNG(10))
-	b := GenerateToolSet(catalog, testLogger(), testRNG(10))
+	a := GenerateToolSet(catalog, true, true, testLogger(), testRNG(10))
+	b := GenerateToolSet(catalog, true, true, testLogger(), testRNG(10))
 	if !reflect.DeepEqual(a, b) {
 		t.Errorf("Generated with the same seed tools should be equal")
+	}
+}
+
+func TestGenerateToolSet_KnifeNotNecessary(t *testing.T) {
+	catalog := tools.NewToolsItemList()
+
+	toolSetWithoutKnife := GenerateToolSet(catalog, false, true, testLogger(), testRNG(100))
+	toolSetWithKnife := GenerateToolSet(catalog, true, true, testLogger(), testRNG(100))
+	if toolSetWithoutKnife.Tools[0].ID == toolSetWithKnife.Tools[0].ID {
+		t.Errorf("Flag `knifeNeeded` isn't working:\n - Without flag: %s\n - With flag: %s", toolSetWithoutKnife.Tools, toolSetWithKnife.Tools)
+	}
+}
+
+func TestGenerateToolSet_FirstAidNotNecessary(t *testing.T) {
+	catalog := tools.NewToolsItemList()
+
+	toolSetWithoutFirstAid := GenerateToolSet(catalog, true, false, testLogger(), testRNG(353))
+	toolSetWithFirstAid := GenerateToolSet(catalog, true, true, testLogger(), testRNG(353))
+
+	if toolSetWithoutFirstAid.Tools[1].ID == toolSetWithFirstAid.Tools[1].ID {
+		t.Errorf("Flag `aidNeeded` isn't working:\n - Without flag: %s\n - With flag: %s", toolSetWithoutFirstAid.Tools, toolSetWithFirstAid.Tools)
 	}
 }
 

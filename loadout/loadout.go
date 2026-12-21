@@ -1,6 +1,7 @@
 package loadout
 
 import (
+	"hunt-showdown/bot_types"
 	"hunt-showdown/consumables"
 	"hunt-showdown/randomizer"
 	"hunt-showdown/tools"
@@ -15,10 +16,10 @@ type Loadout struct {
 	Consumables consumables.Set
 }
 
-func GenerateLoadout(cw weapons.WeaponCatalog, ct tools.ToolCatalog, cc consumables.ConsumableCatalog, logger *slog.Logger, rng *rand.Rand) Loadout {
+func GenerateLoadout(cw weapons.WeaponCatalog, ct tools.ToolCatalog, cc consumables.ConsumableCatalog, config bot_types.UserGenerationConfig, logger *slog.Logger, rng *rand.Rand) Loadout {
 	return Loadout{
-		Weapons:     randomizer.GenerateWeaponSet(cw, logger, rng),
-		Tools:       randomizer.GenerateToolSet(ct, logger, rng),
+		Weapons:     randomizer.GenerateWeaponSet(cw, config.Quartermaster, logger, rng),
+		Tools:       randomizer.GenerateToolSet(ct, config.Knife, config.FirstAid, logger, rng),
 		Consumables: randomizer.GenerateConsumableSet(cc, logger, rng),
 	}
 }

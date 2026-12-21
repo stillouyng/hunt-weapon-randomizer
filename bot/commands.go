@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"hunt-showdown/bot_types"
 	"hunt-showdown/consumables"
 	"hunt-showdown/i18n"
 	loadout2 "hunt-showdown/loadout"
@@ -33,7 +34,7 @@ func (h *Handlers) lang(userID int64) string {
 	return h.tr.Default()
 }
 
-func (h *Handlers) config(userID int64) UserGenerationConfig {
+func (h *Handlers) config(userID int64) bot_types.UserGenerationConfig {
 	if c, ok := h.users.Config(userID); ok {
 		return c
 	}
@@ -122,8 +123,10 @@ func (h *Handlers) Random(ctx *th.Context, u telego.Update) error {
 	tc := h.tc
 	cc := h.cc
 	logger := h.logger
+	config := h.config(cq.From.ID)
+
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
-	loadout := loadout2.GenerateLoadout(wc, tc, cc, logger, rng)
+	loadout := loadout2.GenerateLoadout(wc, tc, cc, config, logger, rng)
 	text := formatLoadout(h.tr, lang, h.tr.Translate(loadout, lang))
 
 	return h.edit(ctx, cq, text, mainMenu(h.tr, lang))
