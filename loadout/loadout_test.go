@@ -172,7 +172,7 @@ func TestLoadoutGeneration(t *testing.T) {
 		t.Errorf("Want %d tools, got %d", wantTools, gotTools)
 	}
 
-	if loadout.Tools.Tools[0].ID != "throwing_knife" {
+	if loadout.Tools.Tools[0].ID != "knife" {
 		t.Errorf("Want melee as first tool, got %v", loadout.Tools.Tools[0].ID)
 	}
 

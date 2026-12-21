@@ -8,6 +8,15 @@ import (
 	"slices"
 )
 
+func sliceRemoveByElement(slice []tools.Item, elementID string) []tools.Item {
+	for index, item := range slice {
+		if item.ID == elementID {
+			return append(slice[:index], slice[index+1:]...)
+		}
+	}
+	return slice
+}
+
 func RandomFamily(c weapons.WeaponCatalog, rng *rand.Rand) weapons.GunFamily {
 	return c.Families[rng.Intn(len(c.Families))]
 }
@@ -51,11 +60,16 @@ func RandomToolByMeta(t tools.ToolCatalog, rng *rand.Rand, metaID string) tools.
 	}
 }
 
-func RandomToolExcept(t tools.ToolCatalog, rng *rand.Rand, exceptMeta []string) tools.ToolPick {
+func RandomToolExcept(t tools.ToolCatalog, rng *rand.Rand, config exceptConfig) tools.ToolPick {
 	var availableItems []tools.Item
 	for _, it := range t.Items {
-		if !slices.Contains(exceptMeta, it.Meta.Type) {
+		if !slices.Contains(config.Meta, it.Meta.Type) {
 			availableItems = append(availableItems, it)
+		}
+	}
+	if config.Items != nil {
+		for _, item := range config.Items {
+			availableItems = sliceRemoveByElement(availableItems, item)
 		}
 	}
 	index := rng.Intn(len(availableItems))

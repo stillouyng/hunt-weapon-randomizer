@@ -317,7 +317,7 @@ func TestGenerateToolSet_OneMelee(t *testing.T) {
 	catalog := tools.NewToolsItemList()
 
 	toolset := GenerateToolSet(catalog, testLogger(), testRNG(43))
-	want := "heavy_knife"
+	want := "throwing_spear"
 	got := toolset.Tools[0].ID
 
 	if want != got {
@@ -342,7 +342,7 @@ func TestGenerateToolSet_PositionsRespectMeta(t *testing.T) {
 
 	toolset := GenerateToolSet(catalog, testLogger(), testRNG(43))
 
-	firstItem := "heavy_knife"
+	firstItem := "throwing_spear"
 	secondItem := "first_aid_kit"
 
 	if firstItem != toolset.Tools[0].ID {
@@ -366,9 +366,6 @@ func TestGenerateToolSet_PositionsRespectMeta(t *testing.T) {
 }
 
 func TestGenerateToolSet_RandomSlotsAreIndependent(t *testing.T) {
-	// That one is should raise an error one day.
-	// Why do i even need a test like this, damn.
-	// ToDo: Fix that one.
 
 	catalog := tools.NewToolsItemList()
 

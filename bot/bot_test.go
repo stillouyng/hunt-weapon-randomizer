@@ -159,7 +159,11 @@ func TestFormatLoadout(t *testing.T) {
 
 	want := formatGun(tr.UI("en", "primary"), loadout.Primary) +
 		"\n" +
-		formatGun(tr.UI("en", "secondary"), loadout.Secondary)
+		formatGun(tr.UI("en", "secondary"), loadout.Secondary) +
+		"\n" +
+		formatTools(tr.UI("en", "tools"), loadout.Tools) +
+		"\n" +
+		formatConsumables(tr.UI("en", "consumables"), loadout.Consumables)
 
 	if got != want {
 		t.Errorf("formatLoadout() = %q, want %q", got, want)

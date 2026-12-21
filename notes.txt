@@ -1,0 +1,5 @@
+
+TODO: Implement the quartermaster trait.
+TODO: Implement the ability of avoid the knife/first_aid_kit necessity generation.
+TODO: Fill & implement the presets choosing.
+TODO: Merge the tools&consumables.

@@ -87,14 +87,18 @@ func GenerateToolSet(catalog tools.ToolCatalog, logger *slog.Logger, rng *rand.R
 	// First item is melee.
 	// Second one is for aid.
 	// Third & Fourth are random.
+	config := exceptConfig{
+		Meta: []string{"heal", "melee"},
+	}
+	thirdItem := RandomToolExcept(catalog, rng, config)
+	config.Items = []string{thirdItem.ID}
 
-	// ToDo: Fix the generation. Check `RandomToolExcept` - it works incorrectly. It could generate one item for both third and fourth places.
 	toolSet := tools.Set{
 		Tools: []tools.ToolPick{
 			RandomToolByMeta(catalog, rng, "melee"),
 			RandomToolByMeta(catalog, rng, "heal"),
-			RandomToolExcept(catalog, rng, []string{"heal", "melee"}),
-			RandomToolExcept(catalog, rng, []string{"heal", "melee"}),
+			thirdItem,
+			RandomToolExcept(catalog, rng, config),
 		},
 	}
 
