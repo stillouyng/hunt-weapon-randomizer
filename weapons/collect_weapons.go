@@ -2,14 +2,14 @@ package weapons
 
 func CollectWeapons() WeaponCatalog {
 	return WeaponCatalog{
-		Families: familyRegistry,
+		Guns: familyRegistry,
 	}
 }
 
 func (c WeaponCatalog) AllFamilyNames() []string {
-	var names = make([]string, 0, len(c.Families))
+	var names = make([]string, 0, len(c.Guns))
 
-	for _, item := range c.Families {
+	for _, item := range c.Guns {
 		names = append(names, item.ID)
 	}
 

@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewKragFamily())
 }
 
-func NewKragFamily() weapons.GunFamily {
+func NewKragFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassLongSpecial,
@@ -19,29 +19,30 @@ func NewKragFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "krag",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "krag"},
 			Slots:  4,
-		}, {
+		},
+		{
 			ID:     "krag_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "krag"},
 			Slots:  4,
-		}, {
+		},
+		{
 			ID:     "krag_sniper",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "krag"},
 			Slots:  4,
 		},
-			{
-				ID:     "krag_silencer",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "krag"},
-				Slots:  4,
-			},
+		{
+			ID:     "krag_silencer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "krag"},
+			Slots:  4,
 		},
 	}
 }

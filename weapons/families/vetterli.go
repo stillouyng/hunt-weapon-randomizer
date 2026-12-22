@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewVetterliFamily())
 }
 
-func NewVetterliFamily() weapons.GunFamily {
+func NewVetterliFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassMedium,
@@ -20,39 +20,42 @@ func NewVetterliFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "vetterli_71",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
-		}, {
+		},
+		{
 			ID:     "vetterli_71_deadeye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
-		}, {
+		},
+		{
 			ID:     "vetterli_71_marksman",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
-		}, {
+		},
+		{
 			ID:     "vetterli_71_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
-		}, {
+		},
+		{
 			ID:     "vetterli_71_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
 		},
-			{
-				ID:     "vetterli_71_cyclone",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "vetterli_71"},
-				Slots:  4,
-			},
+		{
+			ID:     "vetterli_71_cyclone",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "vetterli_71"},
+			Slots:  4,
 		},
 	}
 }

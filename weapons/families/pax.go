@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewPaxFamily())
 }
 
-func NewPaxFamily() weapons.GunFamily {
+func NewPaxFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassMedium,
@@ -20,39 +20,42 @@ func NewPaxFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "pax",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "pax"},
 			Slots:  1,
-		}, {
+		},
+		{
 			ID:     "pax_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "pax"},
 			Slots:  2,
-		}, {
+		},
+		{
 			ID:     "pax_claw",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "pax"},
 			Slots:  1,
-		}, {
+		},
+		{
 			ID:     "pax_claw_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "pax"},
 			Slots:  2,
-		}, {
+		},
+		{
 			ID:     "pax_trueshot",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "pax"},
 			Slots:  1,
 		},
-			{
-				ID:     "pax_trueshot_dual",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "pax"},
-				Slots:  2,
-			},
+		{
+			ID:     "pax_trueshot_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "pax"},
+			Slots:  2,
 		},
 	}
 }

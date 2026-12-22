@@ -7,7 +7,7 @@ import (
 
 func TestAllFamilyNames(t *testing.T) {
 	catalog := WeaponCatalog{
-		Families: []GunFamily{
+		Guns: []Gun{
 			{ID: "rifles"},
 			{ID: "pistols"},
 			{ID: "shotguns"},

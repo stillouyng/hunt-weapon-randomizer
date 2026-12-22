@@ -1,7 +1,7 @@
 package weapons
 
-var familyRegistry []GunFamily
+var familyRegistry []Gun
 
-func RegisterFamily(family GunFamily) {
-	familyRegistry = append(familyRegistry, family)
+func RegisterFamily(family []Gun) {
+	familyRegistry = append(familyRegistry, family...)
 }

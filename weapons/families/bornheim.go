@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewBornheimFamily())
 }
 
-func NewBornheimFamily() weapons.GunFamily {
+func NewBornheimFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassCompact,
@@ -18,50 +18,48 @@ func NewBornheimFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{
-			{
-				ID:     "bornheim_no3",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "bornheim_no3"},
-				Slots:  1,
-			},
-			{
-				ID:     "bornheim_no3_dual",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "bornheim_no3"},
-				Slots:  2,
-			},
-			{
-				ID:     "bornheim_no3_match",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "bornheim_no3"},
-				Slots:  2,
-			},
-			{
-				ID:     "bornheim_no3_silencer",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "bornheim_no3"},
-				Slots:  1,
-			},
-			{
-				ID:     "bornheim_no3_silencer_dual",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "bornheim_no3"},
-				Slots:  2,
-			},
-			{
-				ID:     "bornheim_no3_extended",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "bornheim_no3"},
-				Slots:  1,
-			},
-			{
-				ID:     "bornheim_no3_extended_dual",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "bornheim_no3"},
-				Slots:  2,
-			},
+	return []weapons.Gun{
+		{
+			ID:     "bornheim_no3",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "bornheim_no3"},
+			Slots:  1,
+		},
+		{
+			ID:     "bornheim_no3_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "bornheim_no3"},
+			Slots:  2,
+		},
+		{
+			ID:     "bornheim_no3_match",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "bornheim_no3"},
+			Slots:  2,
+		},
+		{
+			ID:     "bornheim_no3_silencer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "bornheim_no3"},
+			Slots:  1,
+		},
+		{
+			ID:     "bornheim_no3_silencer_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "bornheim_no3"},
+			Slots:  2,
+		},
+		{
+			ID:     "bornheim_no3_extended",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "bornheim_no3"},
+			Slots:  1,
+		},
+		{
+			ID:     "bornheim_no3_extended_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "bornheim_no3"},
+			Slots:  2,
 		},
 	}
 }

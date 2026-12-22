@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewMosinNagantFamily())
 }
 
-func NewMosinNagantFamily() weapons.GunFamily {
+func NewMosinNagantFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassLongSpecial,
@@ -18,29 +18,29 @@ func NewMosinNagantFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
-			ID:     "mosin_nagant",
-			Ammo:   ammoGroup,
-			Family: weapons.Family{ID: "mosin_nagant"},
-			Slots:  4,
-		}, {
+	return []weapons.Gun{{
+		ID:     "mosin_nagant",
+		Ammo:   ammoGroup,
+		Family: weapons.Family{ID: "mosin_nagant"},
+		Slots:  4,
+	},
+		{
 			ID:     "mosin_nagant_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_nagant"},
 			Slots:  4,
-		}, {
+		},
+		{
 			ID:     "mosin_nagant_sniper",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_nagant"},
 			Slots:  4,
 		},
-			{
-				ID:     "mosin_nagant_avtomat",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "mosin_nagant"},
-				Slots:  5,
-			},
+		{
+			ID:     "mosin_nagant_avtomat",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "mosin_nagant"},
+			Slots:  5,
 		},
 	}
 }

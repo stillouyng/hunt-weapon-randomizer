@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewUppercutFamily())
 }
 
-func NewUppercutFamily() weapons.GunFamily {
+func NewUppercutFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassLong,
@@ -18,29 +18,30 @@ func NewUppercutFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "uppercut",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "uppercut"},
 			Slots:  2,
-		}, {
+		},
+		{
 			ID:     "uppercut_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "uppercut"},
 			Slots:  3,
-		}, {
+		},
+		{
 			ID:     "uppercut_precision",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "uppercut"},
 			Slots:  3,
 		},
-			{
-				ID:     "uppercut_deadeye",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "uppercut"},
-				Slots:  3,
-			},
+		{
+			ID:     "uppercut_deadeye",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "uppercut"},
+			Slots:  3,
 		},
 	}
 }

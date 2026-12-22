@@ -17,12 +17,8 @@ func sliceRemoveByElement(slice []tools.Item, elementID string) []tools.Item {
 	return slice
 }
 
-func RandomFamily(c weapons.WeaponCatalog, rng *rand.Rand) weapons.GunFamily {
-	return c.Families[rng.Intn(len(c.Families))]
-}
-
-func RandomWeaponType(f weapons.GunFamily, rng *rand.Rand) weapons.Gun {
-	return f.Variants[rng.Intn(len(f.Variants))]
+func RandomWeaponType(c weapons.WeaponCatalog, rng *rand.Rand) weapons.Gun {
+	return c.Guns[rng.Intn(len(c.Guns))]
 }
 
 func RandomGunByMeta(c weapons.WeaponCatalog, slotsLeft int64, rng *rand.Rand) weapons.Gun {

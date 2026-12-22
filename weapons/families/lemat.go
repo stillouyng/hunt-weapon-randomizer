@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewLeMatFamily())
 }
 
-func NewLeMatFamily() weapons.GunFamily {
+func NewLeMatFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassCompact,
@@ -28,29 +28,30 @@ func NewLeMatFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "lemat",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lemat"},
 			Slots:  1,
-		}, {
+		},
+		{
 			ID:     "lemat_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lemat"},
 			Slots:  2,
-		}, {
+		},
+		{
 			ID:     "lemat_carbine",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lemat"},
 			Slots:  3,
 		},
-			{
-				ID:     "lemat_carbine_marksman",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "lemat"},
-				Slots:  3,
-			},
+		{
+			ID:     "lemat_carbine_marksman",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "lemat"},
+			Slots:  3,
 		},
 	}
 }

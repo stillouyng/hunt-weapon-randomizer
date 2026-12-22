@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewSpecterFamily())
 }
 
-func NewSpecterFamily() weapons.GunFamily {
+func NewSpecterFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassShell,
@@ -19,24 +19,24 @@ func NewSpecterFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "specter_1882",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "specter_1882"},
 			Slots:  4,
-		}, {
+		},
+		{
 			ID:     "specter_1882_shorty",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "specter_1882"},
 			Slots:  2,
 		},
-			{
-				ID:     "specter_1882_bayonet",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "specter_1882"},
-				Slots:  4,
-			},
+		{
+			ID:     "specter_1882_bayonet",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "specter_1882"},
+			Slots:  4,
 		},
 	}
 }

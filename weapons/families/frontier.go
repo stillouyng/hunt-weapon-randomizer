@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewFrontierFamily())
 }
 
-func NewFrontierFamily() weapons.GunFamily {
+func NewFrontierFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassCompact,
@@ -21,24 +21,24 @@ func NewFrontierFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "frontier_73c",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "frontier_73c"},
 			Slots:  3,
-		}, {
+		},
+		{
 			ID:     "frontier_73c_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "frontier_73c"},
 			Slots:  3,
 		},
-			{
-				ID:     "frontier_73c_marksman",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "frontier_73c"},
-				Slots:  3,
-			},
+		{
+			ID:     "frontier_73c_marksman",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "frontier_73c"},
+			Slots:  3,
 		},
 	}
 }

@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewBurgessFamily())
 }
 
-func NewBurgessFamily() weapons.GunFamily {
+func NewBurgessFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassShell,
@@ -20,24 +20,24 @@ func NewBurgessFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "burgess",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "burgess"},
 			Slots:  3,
-		}, {
+		},
+		{
 			ID:     "burgess_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "burgess"},
 			Slots:  3,
 		},
-			{
-				ID:     "burgess_trauma",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "burgess"},
-				Slots:  3,
-			},
+		{
+			ID:     "burgess_trauma",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "burgess"},
+			Slots:  3,
 		},
 	}
 }

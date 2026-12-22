@@ -24,90 +24,89 @@ func testRNG(seed int64) *rand.Rand {
 
 func TestLoadoutGeneration(t *testing.T) {
 	cw := weapons.WeaponCatalog{
-		Families: []weapons.GunFamily{
+		Guns: []weapons.Gun{
 			{
-				ID: "family_1",
-				Variants: []weapons.Gun{
+				ID: "3_slots",
+				Ammo: []weapons.AmmoGroup{
 					{
-						ID: "3_slots",
-						Ammo: []weapons.AmmoGroup{
-							{
-								Class: "ammo_group_1",
-								Types: []weapons.AmmoType{
-									weapons.AmmoRegular,
-									weapons.AmmoExplosiveBolt,
-								},
-							},
+						Class: "ammo_group_1",
+						Types: []weapons.AmmoType{
+							weapons.AmmoRegular,
+							weapons.AmmoExplosiveBolt,
 						},
-						Slots: 3,
-					},
-					{
-						ID: "4_slots",
-						Ammo: []weapons.AmmoGroup{
-							{
-								Class: "ammo_group_1",
-								Types: []weapons.AmmoType{
-									weapons.AmmoRegular,
-									weapons.AmmoSlug,
-									weapons.AmmoSpitzer,
-								},
-							},
-							{
-								Class: "ammo_group_2",
-								Types: []weapons.AmmoType{
-									weapons.AmmoRegular,
-									weapons.AmmoExplosiveBolt,
-									weapons.AmmoChaosBolt,
-								},
-							},
-						},
-						Slots: 4,
-					},
-					{
-						ID: "1_slot",
-						Ammo: []weapons.AmmoGroup{
-							{
-								Class: "ammo_group_1",
-								Types: []weapons.AmmoType{
-									weapons.AmmoRegular,
-									weapons.AmmoExplosiveBolt,
-									weapons.AmmoChaosBolt,
-								},
-							},
-							{
-								Class: "ammo_group_2",
-								Types: []weapons.AmmoType{
-									weapons.AmmoRegular,
-									weapons.AmmoExplosiveBolt,
-									weapons.AmmoChaosBolt,
-								},
-							},
-							{
-								Class: "ammo_group_3",
-								Types: []weapons.AmmoType{
-									weapons.AmmoRegular,
-									weapons.AmmoExplosiveBolt,
-									weapons.AmmoChaosBolt,
-								},
-							},
-						},
-						Slots: 1,
-					},
-					{
-						ID: "5_slots",
-						Ammo: []weapons.AmmoGroup{
-							{
-								Class: "ammo_group_1",
-								Types: []weapons.AmmoType{
-									weapons.AmmoRegular,
-									weapons.AmmoSlug,
-									weapons.AmmoStarShell,
-								},
-							},
-						},
-						Slots: 5,
 					},
 				},
+				Family: weapons.Family{ID: "family_1"},
+				Slots:  3,
+			},
+			{
+				ID: "4_slots",
+				Ammo: []weapons.AmmoGroup{
+					{
+						Class: "ammo_group_1",
+						Types: []weapons.AmmoType{
+							weapons.AmmoRegular,
+							weapons.AmmoSlug,
+							weapons.AmmoSpitzer,
+						},
+					},
+					{
+						Class: "ammo_group_2",
+						Types: []weapons.AmmoType{
+							weapons.AmmoRegular,
+							weapons.AmmoExplosiveBolt,
+							weapons.AmmoChaosBolt,
+						},
+					},
+				},
+				Family: weapons.Family{ID: "family_1"},
+				Slots:  4,
+			},
+			{
+				ID: "1_slot",
+				Ammo: []weapons.AmmoGroup{
+					{
+						Class: "ammo_group_1",
+						Types: []weapons.AmmoType{
+							weapons.AmmoRegular,
+							weapons.AmmoExplosiveBolt,
+							weapons.AmmoChaosBolt,
+						},
+					},
+					{
+						Class: "ammo_group_2",
+						Types: []weapons.AmmoType{
+							weapons.AmmoRegular,
+							weapons.AmmoExplosiveBolt,
+							weapons.AmmoChaosBolt,
+						},
+					},
+					{
+						Class: "ammo_group_3",
+						Types: []weapons.AmmoType{
+							weapons.AmmoRegular,
+							weapons.AmmoExplosiveBolt,
+							weapons.AmmoChaosBolt,
+						},
+					},
+				},
+				Family: weapons.Family{ID: "family_1"},
+				Slots:  1,
+			},
+			{
+				ID: "5_slots",
+				Ammo: []weapons.AmmoGroup{
+					{
+						Class: "ammo_group_1",
+						Types: []weapons.AmmoType{
+							weapons.AmmoRegular,
+							weapons.AmmoSlug,
+							weapons.AmmoStarShell,
+						},
+					},
+				},
+				Family: weapons.Family{ID: "family_1"},
+				Slots:  5,
 			},
 		},
 	}

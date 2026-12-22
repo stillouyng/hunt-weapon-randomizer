@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewHaymakerFamily())
 }
 
-func NewHaymakerFamily() weapons.GunFamily {
+func NewHaymakerFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassLong,
@@ -27,14 +27,12 @@ func NewHaymakerFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{
-			{
-				ID:     "haymaker",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "haymaker"},
-				Slots:  2,
-			},
+	return []weapons.Gun{
+		{
+			ID:     "haymaker",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "haymaker"},
+			Slots:  2,
 		},
 	}
 }

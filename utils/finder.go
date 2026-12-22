@@ -22,11 +22,9 @@ var (
 func weaponsIndex() map[string]weapons.Gun {
 	weaponsOnce.Do(func() {
 		gunCollection := weapons.CollectWeapons()
-		var gunByID map[string]weapons.Gun
-		for _, family := range gunCollection.Families {
-			for _, gun := range family.Variants {
-				gunByID[gun.ID] = gun
-			}
+		gunByID = make(map[string]weapons.Gun, len(gunCollection.Guns))
+		for _, gun := range gunCollection.Guns {
+			gunByID[gun.ID] = gun
 		}
 	})
 	return gunByID
@@ -46,7 +44,7 @@ func toolIndex() map[string]tools.Item {
 func consumableIndex() map[string]consumables.Item {
 	consumablesOnce.Do(func() {
 		cons := consumables.CollectConsumables()
-		var consumablesByID map[string]consumables.Item
+		consumablesByID = make(map[string]consumables.Item, len(cons.Items))
 		for _, it := range cons.Items {
 			consumablesByID[it.ID] = it
 		}
@@ -65,7 +63,7 @@ func GetGunByID(id string) weapons.GunPick {
 		})
 	}
 	return weapons.GunPick{
-		FamilyID: "weapon", // incorrect
+		FamilyID: it.Family.ID,
 		GunID:    it.ID,
 		Ammo:     selectedAmmo,
 	}

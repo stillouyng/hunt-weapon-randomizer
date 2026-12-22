@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewSlateFamily())
 }
 
-func NewSlateFamily() weapons.GunFamily {
+func NewSlateFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassShell,
@@ -18,19 +18,18 @@ func NewSlateFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "slate",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "slate"},
 			Slots:  4,
 		},
-			{
-				ID:     "slate_riposte",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "slate"},
-				Slots:  4,
-			},
+		{
+			ID:     "slate_riposte",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "slate"},
+			Slots:  4,
 		},
 	}
 }

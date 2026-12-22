@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewConversionFamily())
 }
 
-func NewConversionFamily() weapons.GunFamily {
+func NewConversionFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassCompact,
@@ -17,29 +17,30 @@ func NewConversionFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "conversion",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "conversion"},
 			Slots:  1,
-		}, {
+		},
+		{
 			ID:     "conversion_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "conversion"},
 			Slots:  2,
-		}, {
+		},
+		{
 			ID:     "conversion_chain_pistol",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "conversion"},
 			Slots:  1,
 		},
-			{
-				ID:     "conversion_chain_pistol_dual",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "conversion"},
-				Slots:  2,
-			},
+		{
+			ID:     "conversion_chain_pistol_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "conversion"},
+			Slots:  2,
 		},
 	}
 }

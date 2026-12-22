@@ -30,17 +30,11 @@ func GenerateWeaponSet(catalog weapons.WeaponCatalog, qm bool, logger *slog.Logg
 
 		catalog = FilterByAvailableSlots(catalog, slotsLeft)
 
-		family := RandomFamily(catalog, rng)
-		logger.Debug(
-			"Chosen Family",
-			"family_id", family.ID,
-			"variants", len(family.Variants),
-		)
-
-		gun := RandomWeaponType(family, rng)
+		gun := RandomWeaponType(catalog, rng)
 		logger.Debug(
 			"Chosen Weapon",
 			"gun_id", gun.ID,
+			"gun_family", gun.Family.ID,
 		)
 
 		ammo := RandomGunAmmo(gun, rng)
@@ -53,7 +47,7 @@ func GenerateWeaponSet(catalog weapons.WeaponCatalog, qm bool, logger *slog.Logg
 			)
 		}
 		loadout.Guns = append(loadout.Guns, weapons.GunPick{
-			FamilyID: family.ID,
+			FamilyID: gun.Family.ID,
 			GunID:    gun.ID,
 			Ammo:     ammo,
 		},

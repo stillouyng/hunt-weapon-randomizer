@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewMarathonFamily())
 }
 
-func NewMarathonFamily() weapons.GunFamily {
+func NewMarathonFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassCompact,
@@ -19,19 +19,18 @@ func NewMarathonFamily() weapons.GunFamily {
 			},
 		},
 	}
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "marathon",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "marathon"},
 			Slots:  4,
 		},
-			{
-				ID:     "marathon_swift",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "marathon"},
-				Slots:  4,
-			},
+		{
+			ID:     "marathon_swift",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "marathon"},
+			Slots:  4,
 		},
 	}
 }

@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewMaynardFamily())
 }
 
-func NewMaynardFamily() weapons.GunFamily {
+func NewMaynardFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassMedium,
@@ -18,19 +18,18 @@ func NewMaynardFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "maynard_sniper",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "maynard_sniper"},
 			Slots:  4,
 		},
-			{
-				ID:     "maynard_sniper_silencer",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "maynard_sniper"},
-				Slots:  5,
-			},
+		{
+			ID:     "maynard_sniper_silencer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "maynard_sniper"},
+			Slots:  5,
 		},
 	}
 }

@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewBowFamily())
 }
 
-func NewBowFamily() weapons.GunFamily {
+func NewBowFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassSpecial,
@@ -19,14 +19,12 @@ func NewBowFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{
-			{
-				ID:     "hunting_bow",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "hunting_bow"},
-				Slots:  3,
-			},
+	return []weapons.Gun{
+		{
+			ID:     "hunting_bow",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "hunting_bow"},
+			Slots:  3,
 		},
 	}
 }

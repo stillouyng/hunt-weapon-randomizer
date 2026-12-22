@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewVandalFamily())
 }
 
-func NewVandalFamily() weapons.GunFamily {
+func NewVandalFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassCompact,
@@ -21,24 +21,24 @@ func NewVandalFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "vandal_73c",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vandal_73c"},
 			Slots:  2,
-		}, {
+		},
+		{
 			ID:     "vandal_73c_striker",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vandal_73c"},
 			Slots:  2,
 		},
-			{
-				ID:     "vandal_73c_bullseye",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "vandal_73c"},
-				Slots:  2,
-			},
+		{
+			ID:     "vandal_73c_bullseye",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "vandal_73c"},
+			Slots:  2,
 		},
 	}
 }

@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewTerminusFamily())
 }
 
-func NewTerminusFamily() weapons.GunFamily {
+func NewTerminusFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassShell,
@@ -20,19 +20,18 @@ func NewTerminusFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
+	return []weapons.Gun{
+		{
 			ID:     "terminus",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "terminus"},
 			Slots:  4,
 		},
-			{
-				ID:     "terminus_shorty",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "terminus"},
-				Slots:  2,
-			},
+		{
+			ID:     "terminus_shorty",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "terminus"},
+			Slots:  2,
 		},
 	}
 }

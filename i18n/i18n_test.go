@@ -93,34 +93,32 @@ func TestLocalesCoverWeaponCatalog(t *testing.T) {
 
 	for _, lang := range tr.Languages() {
 		t.Run(lang, func(t *testing.T) {
-			for _, family := range catalog.Families {
+			for _, gun := range catalog.Guns {
 				assertTranslated(
 					t, lang, "family",
-					family.ID,
-					tr.family(lang, family.ID),
+					gun.Family.ID,
+					tr.family(lang, gun.Family.ID),
 				)
 
-				for _, gun := range family.Variants {
+				assertTranslated(
+					t, lang, "gun",
+					gun.ID,
+					tr.weapon(lang, gun.ID),
+				)
+
+				for _, ammo := range gun.Ammo {
 					assertTranslated(
-						t, lang, "gun",
-						gun.ID,
-						tr.weapon(lang, gun.ID),
+						t, lang, "ammo_class",
+						string(ammo.Class),
+						tr.ammoClass(lang, string(ammo.Class)),
 					)
 
-					for _, ammo := range gun.Ammo {
+					for _, ammoType := range ammo.Types {
 						assertTranslated(
-							t, lang, "ammo_class",
-							string(ammo.Class),
-							tr.ammoClass(lang, string(ammo.Class)),
+							t, lang, "ammo_type",
+							string(ammoType),
+							tr.ammoType(lang, string(ammoType)),
 						)
-
-						for _, ammoType := range ammo.Types {
-							assertTranslated(
-								t, lang, "ammo_type",
-								string(ammoType),
-								tr.ammoType(lang, string(ammoType)),
-							)
-						}
 					}
 				}
 			}
@@ -137,17 +135,15 @@ func TestLocalesTranslateCatalogIDs(t *testing.T) {
 	catalog := weapons.CollectWeapons()
 	for _, lang := range tr.Languages() {
 		t.Run(lang, func(t *testing.T) {
-			for _, family := range catalog.Families {
-				assertTranslated(t, lang, "family", family.ID, tr.family(lang, family.ID))
+			for _, gun := range catalog.Guns {
+				assertTranslated(t, lang, "family", gun.Family.ID, tr.family(lang, gun.Family.ID))
 
-				for _, gun := range family.Variants {
-					assertTranslated(t, lang, "weapon", gun.ID, tr.weapon(lang, gun.ID))
+				assertTranslated(t, lang, "weapon", gun.ID, tr.weapon(lang, gun.ID))
 
-					for _, ammo := range gun.Ammo {
-						assertTranslated(t, lang, "ammo_class", string(ammo.Class), tr.ammoClass(lang, string(ammo.Class)))
-						for _, ammoType := range ammo.Types {
-							assertTranslated(t, lang, "ammo_type", string(ammoType), tr.ammoType(lang, string(ammoType)))
-						}
+				for _, ammo := range gun.Ammo {
+					assertTranslated(t, lang, "ammo_class", string(ammo.Class), tr.ammoClass(lang, string(ammo.Class)))
+					for _, ammoType := range ammo.Types {
+						assertTranslated(t, lang, "ammo_type", string(ammoType), tr.ammoType(lang, string(ammoType)))
 					}
 				}
 			}

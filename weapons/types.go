@@ -16,12 +16,8 @@ type Gun struct {
 	Slots  int
 }
 
-type GunFamily struct {
-	Guns []Gun
-}
-
 type WeaponCatalog struct {
-	Families []GunFamily
+	Guns []Gun
 }
 
 type AmmoPick struct {

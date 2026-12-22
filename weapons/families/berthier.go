@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewBerthierFamily())
 }
 
-func NewBerthierFamily() weapons.GunFamily {
+func NewBerthierFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassLongSpecial,
@@ -18,32 +18,30 @@ func NewBerthierFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{
-			{
-				ID:     "berthier_1892",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "berthier_1892"},
-				Slots:  3,
-			},
-			{
-				ID:     "berthier_1892_riposte",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "berthier_1892"},
-				Slots:  3,
-			},
-			{
-				ID:     "berthier_1892_deadeye",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "berthier_1892"},
-				Slots:  3,
-			},
-			{
-				ID:     "berthier_1992_marksman",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "berthier_1892"},
-				Slots:  3,
-			},
+	return []weapons.Gun{
+		{
+			ID:     "berthier_1892",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "berthier_1892"},
+			Slots:  3,
+		},
+		{
+			ID:     "berthier_1892_riposte",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "berthier_1892"},
+			Slots:  3,
+		},
+		{
+			ID:     "berthier_1892_deadeye",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "berthier_1892"},
+			Slots:  3,
+		},
+		{
+			ID:     "berthier_1992_marksman",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "berthier_1892"},
+			Slots:  3,
 		},
 	}
 }

@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(NewLancasterFamily())
 }
 
-func NewLancasterFamily() weapons.GunFamily {
+func NewLancasterFamily() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassMedium,
@@ -18,29 +18,29 @@ func NewLancasterFamily() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{{
-			ID:     "lancaster",
-			Ammo:   ammoGroup,
-			Family: weapons.Family{ID: "lancaster"},
-			Slots:  1,
-		}, {
+	return []weapons.Gun{{
+		ID:     "lancaster",
+		Ammo:   ammoGroup,
+		Family: weapons.Family{ID: "lancaster"},
+		Slots:  1,
+	},
+		{
 			ID:     "lancaster_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lancaster"},
 			Slots:  2,
-		}, {
+		},
+		{
 			ID:     "lancaster_cleaver",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lancaster"},
 			Slots:  1,
 		},
-			{
-				ID:     "lancaster_cleaver_dual",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "lancaster"},
-				Slots:  2,
-			},
+		{
+			ID:     "lancaster_cleaver_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "lancaster"},
+			Slots:  2,
 		},
 	}
 }

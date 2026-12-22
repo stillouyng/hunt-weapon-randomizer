@@ -6,7 +6,7 @@ func init() {
 	weapons.RegisterFamily(New1890Family())
 }
 
-func New1890Family() weapons.GunFamily {
+func New1890Family() []weapons.Gun {
 	ammoGroup := []weapons.AmmoGroup{
 		{
 			Class: weapons.AmmoClassLong,
@@ -18,14 +18,12 @@ func New1890Family() weapons.GunFamily {
 		},
 	}
 
-	return weapons.GunFamily{
-		Guns: []weapons.Gun{
-			{
-				ID:     "1890_cavalry",
-				Ammo:   ammoGroup,
-				Family: weapons.Family{ID: "1890_cavalry"},
-				Slots:  3,
-			},
+	return []weapons.Gun{
+		{
+			ID:     "1890_cavalry",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "1890_cavalry"},
+			Slots:  3,
 		},
 	}
 }
