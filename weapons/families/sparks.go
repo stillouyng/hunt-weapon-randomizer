@@ -20,42 +20,42 @@ func NewSparksFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "sparks",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "sparks",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "sparks"},
+			Slots:  4,
+		}, {
+			ID:     "sparks_pistol",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "sparks"},
+			Slots:  1,
+		}, {
+			ID:     "sparks_pistol_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "sparks"},
+			Slots:  2,
+		}, {
+			ID:     "sparks_silencer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "sparks"},
+			Slots:  4,
+		}, {
+			ID:     "sparks_sniper",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "sparks"},
+			Slots:  4,
+		}, {
+			ID:     "sparks_pistol_silencer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "sparks"},
+			Slots:  1,
+		},
 			{
-				ID:    "sparks",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "sparks_pistol",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "sparks_pistol_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "sparks_silencer",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "sparks_sniper",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "sparks_pistol_silencer",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "sparks_pistol_silencer_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "sparks_pistol_silencer_dual",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "sparks"},
+				Slots:  2,
 			},
 		},
 	}

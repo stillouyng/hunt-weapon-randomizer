@@ -20,32 +20,32 @@ func NewMartiniHenryFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "martini_henry",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "martini_henry",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "martini_henry"},
+			Slots:  4,
+		}, {
+			ID:     "martini_henry_deadeye",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "martini_henry"},
+			Slots:  4,
+		}, {
+			ID:     "martini_henry_riposte",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "martini_henry"},
+			Slots:  4,
+		}, {
+			ID:     "martini_henry_marksman",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "martini_henry"},
+			Slots:  4,
+		},
 			{
-				ID:    "martini_henry",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "martini_henry_deadeye",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "martini_henry_riposte",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "martini_henry_marksman",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "martini_henry_ironside",
-				Ammo:  ammoGroup,
-				Slots: 4,
+				ID:     "martini_henry_ironside",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "martini_henry"},
+				Slots:  4,
 			},
 		},
 	}

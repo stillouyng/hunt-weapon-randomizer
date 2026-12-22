@@ -28,22 +28,22 @@ func NewDrillingFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "drilling",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "drilling",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "drilling"},
+			Slots:  4,
+		}, {
+			ID:     "drilling_shorty",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "drilling"},
+			Slots:  2,
+		},
 			{
-				ID:    "drilling",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "drilling_shorty",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "drilling_hatchet",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "drilling_hatchet",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "drilling"},
+				Slots:  2,
 			},
 		},
 	}

@@ -17,42 +17,42 @@ func NewDolchFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "dolch_96",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "dolch_96",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "dolch_96"},
+			Slots:  2,
+		}, {
+			ID:     "dolch_96_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "dolch_96"},
+			Slots:  3,
+		}, {
+			ID:     "dolch_96_claw",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "dolch_96"},
+			Slots:  2,
+		}, {
+			ID:     "dolch_96_claw_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "dolch_96"},
+			Slots:  3,
+		}, {
+			ID:     "dolch_96_bullseye",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "dolch_96"},
+			Slots:  2,
+		}, {
+			ID:     "dolch_96_bullseye_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "dolch_96"},
+			Slots:  3,
+		},
 			{
-				ID:    "dolch_96",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "dolch_96_dual",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "dolch_96_claw",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "dolch_96_claw_dual",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "dolch_96_bullseye",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "dolch_96_bullseye_dual",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "dolch_96_precision",
-				Ammo:  ammoGroup,
-				Slots: 3,
+				ID:     "dolch_96_precision",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "dolch_96"},
+				Slots:  3,
 			},
 		},
 	}

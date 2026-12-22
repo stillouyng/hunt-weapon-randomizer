@@ -19,32 +19,32 @@ func NewMosinObrezFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "mosin_obrez",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "mosin_obrez",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "mosin_obrez"},
+			Slots:  2,
+		}, {
+			ID:     "mosin_obrez_mace",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "mosin_obrez"},
+			Slots:  2,
+		}, {
+			ID:     "mosin_obrez_extended",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "mosin_obrez"},
+			Slots:  2,
+		}, {
+			ID:     "mosin_obrez_match",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "mosin_obrez"},
+			Slots:  3,
+		},
 			{
-				ID:    "mosin_obrez",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "mosin_obrez_mace",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "mosin_obrez_extended",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "mosin_obrez_match",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "mosin_obrez_sharpeye",
-				Ammo:  ammoGroup,
-				Slots: 3,
+				ID:     "mosin_obrez_sharpeye",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "mosin_obrez"},
+				Slots:  3,
 			},
 		},
 	}

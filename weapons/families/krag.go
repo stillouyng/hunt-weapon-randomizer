@@ -20,27 +20,27 @@ func NewKragFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "krag",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "krag",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "krag"},
+			Slots:  4,
+		}, {
+			ID:     "krag_bayonet",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "krag"},
+			Slots:  4,
+		}, {
+			ID:     "krag_sniper",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "krag"},
+			Slots:  4,
+		},
 			{
-				ID:    "krag",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "krag_bayonet",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "krag_sniper",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "krag_silencer",
-				Ammo:  ammoGroup,
-				Slots: 4,
+				ID:     "krag_silencer",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "krag"},
+				Slots:  4,
 			},
 		},
 	}

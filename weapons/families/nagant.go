@@ -20,37 +20,37 @@ func NewNagantFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "nagant_m1895",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "nagant_m1895",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "nagant_m1895"},
+			Slots:  1,
+		}, {
+			ID:     "nagant_m1895_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "nagant_m1895"},
+			Slots:  2,
+		}, {
+			ID:     "nagant_m1895_precision",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "nagant_m1895"},
+			Slots:  2,
+		}, {
+			ID:     "nagant_m1895_silencer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "nagant_m1895"},
+			Slots:  1,
+		}, {
+			ID:     "nagant_m1895_silencer_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "nagant_m1895"},
+			Slots:  2,
+		},
 			{
-				ID:    "nagant_m1895",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "nagant_m1895_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "nagant_m1895_precision",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "nagant_m1895_silencer",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "nagant_m1895_silencer_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "nagant_m1895_deadeye",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "nagant_m1895_deadeye",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "nagant_m1895"},
+				Slots:  2,
 			},
 		},
 	}

@@ -22,22 +22,22 @@ func NewFrontierFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "frontier_73c",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "frontier_73c",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "frontier_73c"},
+			Slots:  3,
+		}, {
+			ID:     "frontier_73c_silencer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "frontier_73c"},
+			Slots:  3,
+		},
 			{
-				ID:    "frontier_73c",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "frontier_73c_silencer",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "frontier_73c_marksman",
-				Ammo:  ammoGroup,
-				Slots: 3,
+				ID:     "frontier_73c_marksman",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "frontier_73c"},
+				Slots:  3,
 			},
 		},
 	}

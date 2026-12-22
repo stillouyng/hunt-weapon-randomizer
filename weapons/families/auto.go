@@ -20,17 +20,18 @@ func NewAutoFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "auto_5",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{
 			{
-				ID:    "auto_5",
-				Ammo:  ammoGroup,
-				Slots: 5,
+				ID:     "auto_5",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "auto_5"},
+				Slots:  5,
 			},
 			{
-				ID:    "auto_4",
-				Ammo:  ammoGroup,
-				Slots: 3,
+				ID:     "auto_4",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "auto_5"},
+				Slots:  3,
 			},
 		},
 	}

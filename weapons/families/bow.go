@@ -20,12 +20,12 @@ func NewBowFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "hunting_bow",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{
 			{
-				ID:    "hunting_bow",
-				Ammo:  ammoGroup,
-				Slots: 3,
+				ID:     "hunting_bow",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "hunting_bow"},
+				Slots:  3,
 			},
 		},
 	}

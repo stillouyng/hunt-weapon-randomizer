@@ -20,17 +20,17 @@ func NewMarathonFamily() weapons.GunFamily {
 		},
 	}
 	return weapons.GunFamily{
-		ID: "marathon",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "marathon",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "marathon"},
+			Slots:  4,
+		},
 			{
-				ID:    "marathon",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "marathon_swift",
-				Ammo:  ammoGroup,
-				Slots: 4,
+				ID:     "marathon_swift",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "marathon"},
+				Slots:  4,
 			},
 		},
 	}

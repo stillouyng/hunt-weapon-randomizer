@@ -19,37 +19,37 @@ func NewOfficerFamily() weapons.GunFamily {
 		},
 	}
 	return weapons.GunFamily{
-		ID: "officer",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "officer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "officer"},
+			Slots:  1,
+		}, {
+			ID:     "officer_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "officer"},
+			Slots:  2,
+		}, {
+			ID:     "officer_brawler",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "officer"},
+			Slots:  1,
+		}, {
+			ID:     "officer_brawler_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "officer"},
+			Slots:  2,
+		}, {
+			ID:     "officer_carbine",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "officer"},
+			Slots:  3,
+		},
 			{
-				ID:    "officer",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "officer_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "officer_brawler",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "officer_brawler_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "officer_carbine",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "officer_carbine_deadeye",
-				Ammo:  ammoGroup,
-				Slots: 3,
+				ID:     "officer_carbine_deadeye",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "officer"},
+				Slots:  3,
 			},
 		},
 	}

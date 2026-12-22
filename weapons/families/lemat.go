@@ -29,27 +29,27 @@ func NewLeMatFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "lemat",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "lemat",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "lemat"},
+			Slots:  1,
+		}, {
+			ID:     "lemat_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "lemat"},
+			Slots:  2,
+		}, {
+			ID:     "lemat_carbine",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "lemat"},
+			Slots:  3,
+		},
 			{
-				ID:    "lemat",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "lemat_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "lemat_carbine",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "lemat_carbine_marksman",
-				Ammo:  ammoGroup,
-				Slots: 3,
+				ID:     "lemat_carbine_marksman",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "lemat"},
+				Slots:  3,
 			},
 		},
 	}

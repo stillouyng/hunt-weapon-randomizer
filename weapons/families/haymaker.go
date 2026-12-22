@@ -28,12 +28,12 @@ func NewHaymakerFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "haymaker",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{
 			{
-				ID:    "haymaker",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "haymaker",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "haymaker"},
+				Slots:  2,
 			},
 		},
 	}

@@ -21,37 +21,37 @@ func NewVetterliFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "vetterli_71",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "vetterli_71",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "vetterli_71"},
+			Slots:  3,
+		}, {
+			ID:     "vetterli_71_deadeye",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "vetterli_71"},
+			Slots:  3,
+		}, {
+			ID:     "vetterli_71_marksman",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "vetterli_71"},
+			Slots:  3,
+		}, {
+			ID:     "vetterli_71_bayonet",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "vetterli_71"},
+			Slots:  3,
+		}, {
+			ID:     "vetterli_71_silencer",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "vetterli_71"},
+			Slots:  3,
+		},
 			{
-				ID:    "vetterli_71",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "vetterli_71_deadeye",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "vetterli_71_marksman",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "vetterli_71_bayonet",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "vetterli_71_silencer",
-				Ammo:  ammoGroup,
-				Slots: 3,
-			},
-			{
-				ID:    "vetterli_71_cyclone",
-				Ammo:  ammoGroup,
-				Slots: 4,
+				ID:     "vetterli_71_cyclone",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "vetterli_71"},
+				Slots:  4,
 			},
 		},
 	}

@@ -21,17 +21,18 @@ func NewBombFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "bomb",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{
 			{
-				ID:    "bomb_launcher",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "bomb_launcher",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bomb"},
+				Slots:  2,
 			},
 			{
-				ID:    "bomb_lance",
-				Ammo:  ammoGroup,
-				Slots: 3,
+				ID:     "bomb_lance",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bomb"},
+				Slots:  3,
 			},
 		},
 	}

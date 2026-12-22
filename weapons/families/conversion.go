@@ -18,27 +18,27 @@ func NewConversionFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "conversion",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "conversion",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "conversion"},
+			Slots:  1,
+		}, {
+			ID:     "conversion_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "conversion"},
+			Slots:  2,
+		}, {
+			ID:     "conversion_chain_pistol",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "conversion"},
+			Slots:  1,
+		},
 			{
-				ID:    "conversion",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "conversion_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "conversion_chain_pistol",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "conversion_chain_pistol_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "conversion_chain_pistol_dual",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "conversion"},
+				Slots:  2,
 			},
 		},
 	}

@@ -21,37 +21,37 @@ func NewPaxFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "pax",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "pax",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "pax"},
+			Slots:  1,
+		}, {
+			ID:     "pax_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "pax"},
+			Slots:  2,
+		}, {
+			ID:     "pax_claw",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "pax"},
+			Slots:  1,
+		}, {
+			ID:     "pax_claw_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "pax"},
+			Slots:  2,
+		}, {
+			ID:     "pax_trueshot",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "pax"},
+			Slots:  1,
+		},
 			{
-				ID:    "pax",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "pax_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "pax_claw",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "pax_claw_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "pax_trueshot",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "pax_trueshot_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "pax_trueshot_dual",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "pax"},
+				Slots:  2,
 			},
 		},
 	}

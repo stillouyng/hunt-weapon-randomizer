@@ -22,22 +22,22 @@ func NewInfantryFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "infantry_73l",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "infantry_73l",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "infantry_73l"},
+			Slots:  4,
+		}, {
+			ID:     "infantry_73l_bayonet",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "infantry_73l"},
+			Slots:  4,
+		},
 			{
-				ID:    "infantry_73l",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "infantry_73l_bayonet",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "infantry_73l_sniper",
-				Ammo:  ammoGroup,
-				Slots: 4,
+				ID:     "infantry_73l_sniper",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "infantry_73l"},
+				Slots:  4,
 			},
 		},
 	}

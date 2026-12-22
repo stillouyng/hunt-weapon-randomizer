@@ -20,52 +20,52 @@ func NewScottfieldFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "scottfield",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "scottfield",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "scottfield"},
+			Slots:  1,
+		}, {
+			ID:     "scottfield_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "scottfield"},
+			Slots:  2,
+		}, {
+			ID:     "scottfield_brawler",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "scottfield"},
+			Slots:  1,
+		}, {
+			ID:     "scottfield_brawler_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "scottfield"},
+			Slots:  2,
+		}, {
+			ID:     "scottfield_spitfire",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "scottfield"},
+			Slots:  1,
+		}, {
+			ID:     "scottfield_spitfire_dual",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "scottfield"},
+			Slots:  2,
+		}, {
+			ID:     "scottfield_precision",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "scottfield"},
+			Slots:  2,
+		}, {
+			ID:     "scottfield_swift",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "scottfield"},
+			Slots:  1,
+		},
 			{
-				ID:    "scottfield",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "scottfield_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "scottfield_brawler",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "scottfield_brawler_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "scottfield_spitfire",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "scottfield_spitfire_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "scottfield_precision",
-				Ammo:  ammoGroup,
-				Slots: 2,
-			},
-			{
-				ID:    "scottfield_swift",
-				Ammo:  ammoGroup,
-				Slots: 1,
-			},
-			{
-				ID:    "scottfield_swift_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "scottfield_swift_dual",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "scottfield"},
+				Slots:  2,
 			},
 		},
 	}

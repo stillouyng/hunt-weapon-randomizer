@@ -19,42 +19,48 @@ func NewBornheimFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "bornheim_no3",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{
 			{
-				ID:    "bornheim_no3",
-				Ammo:  ammoGroup,
-				Slots: 1,
+				ID:     "bornheim_no3",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bornheim_no3"},
+				Slots:  1,
 			},
 			{
-				ID:    "bornheim_no3_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "bornheim_no3_dual",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bornheim_no3"},
+				Slots:  2,
 			},
 			{
-				ID:    "bornheim_no3_match",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "bornheim_no3_match",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bornheim_no3"},
+				Slots:  2,
 			},
 			{
-				ID:    "bornheim_no3_silencer",
-				Ammo:  ammoGroup,
-				Slots: 1,
+				ID:     "bornheim_no3_silencer",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bornheim_no3"},
+				Slots:  1,
 			},
 			{
-				ID:    "bornheim_no3_silencer_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "bornheim_no3_silencer_dual",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bornheim_no3"},
+				Slots:  2,
 			},
 			{
-				ID:    "bornheim_no3_extended",
-				Ammo:  ammoGroup,
-				Slots: 1,
+				ID:     "bornheim_no3_extended",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bornheim_no3"},
+				Slots:  1,
 			},
 			{
-				ID:    "bornheim_no3_extended_dual",
-				Ammo:  ammoGroup,
-				Slots: 2,
+				ID:     "bornheim_no3_extended_dual",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "bornheim_no3"},
+				Slots:  2,
 			},
 		},
 	}

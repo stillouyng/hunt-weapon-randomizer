@@ -25,6 +25,10 @@ func RandomWeaponType(f weapons.GunFamily, rng *rand.Rand) weapons.Gun {
 	return f.Variants[rng.Intn(len(f.Variants))]
 }
 
+func RandomGunByMeta(c weapons.WeaponCatalog, slotsLeft int64, rng *rand.Rand) weapons.Gun {
+	return weapons.Gun{}
+}
+
 func RandomAmmo(g weapons.AmmoGroup, rng *rand.Rand) weapons.AmmoType {
 	return g.Types[rng.Intn(len(g.Types))]
 }

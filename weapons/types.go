@@ -5,15 +5,19 @@ type AmmoGroup struct {
 	Types []AmmoType
 }
 
+type Family struct {
+	ID string
+}
+
 type Gun struct {
-	ID    string
-	Ammo  []AmmoGroup
-	Slots int
+	ID     string
+	Ammo   []AmmoGroup
+	Family Family
+	Slots  int
 }
 
 type GunFamily struct {
-	ID       string
-	Variants []Gun
+	Guns []Gun
 }
 
 type WeaponCatalog struct {

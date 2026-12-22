@@ -20,27 +20,27 @@ func NewRangerFamily() weapons.GunFamily {
 		},
 	}
 	return weapons.GunFamily{
-		ID: "ranger_73",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{{
+			ID:     "ranger_73",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "ranger_73"},
+			Slots:  4,
+		}, {
+			ID:     "ranger_73_aperture",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "ranger_73"},
+			Slots:  4,
+		}, {
+			ID:     "ranger_73_talon",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "ranger_73"},
+			Slots:  4,
+		},
 			{
-				ID:    "ranger_73",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "ranger_73_aperture",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "ranger_73_talon",
-				Ammo:  ammoGroup,
-				Slots: 4,
-			},
-			{
-				ID:    "ranger_73_swift",
-				Ammo:  ammoGroup,
-				Slots: 4,
+				ID:     "ranger_73_swift",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "ranger_73"},
+				Slots:  4,
 			},
 		},
 	}

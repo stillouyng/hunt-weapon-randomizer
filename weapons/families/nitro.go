@@ -19,12 +19,12 @@ func NewNitroFamily() weapons.GunFamily {
 	}
 
 	return weapons.GunFamily{
-		ID: "nitro_express",
-		Variants: []weapons.Gun{
+		Guns: []weapons.Gun{
 			{
-				ID:    "nitro_express",
-				Ammo:  ammoGroup,
-				Slots: 5,
+				ID:     "nitro_express",
+				Ammo:   ammoGroup,
+				Family: weapons.Family{ID: "nitro_express"},
+				Slots:  5,
 			},
 		},
 	}
