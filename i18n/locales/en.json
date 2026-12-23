@@ -16,7 +16,15 @@
     "primary": "Primary",
     "secondary": "Secondary",
     "tools": "Tools",
-    "consumables": "Consumables"
+    "consumables": "Consumables",
+    "preset_type": "Type",
+    "preset_name": "Name",
+    "random": "Random",
+    "preset": "Preset"
+  },
+  "presets": {
+    "chaos": "Full Chaos",
+    "trapper": "Trapper"
   },
   "weapons": {
     "families": {

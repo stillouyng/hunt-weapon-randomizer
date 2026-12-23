@@ -16,7 +16,15 @@
     "primary": "Первичное",
     "secondary": "Вторичное",
     "tools": "Приспособления",
-    "consumables": "Расходники"
+    "consumables": "Расходники",
+    "preset_type": "Тип",
+    "preset_name": "Название",
+    "random": "Случайно",
+    "preset": "Набор"
+  },
+  "presets": {
+    "chaos": "Полный Рандом",
+    "trapper": "Охотник-Траппер"
   },
   "weapons": {
     "families": {

@@ -21,11 +21,17 @@ type LocalizedConsumable struct {
 	Category   string
 }
 
+type LocalizedMeta struct {
+	Type string
+	Name string
+}
+
 type LocalizedLoadout struct {
 	Primary     LocalizedGun
 	Secondary   LocalizedGun
 	Tools       []LocalizedTool
 	Consumables []LocalizedConsumable
+	Meta        LocalizedMeta
 }
 
 type AmmoNames struct {
@@ -53,6 +59,7 @@ type Locale struct {
 	Name        string
 	Emoji       string
 	UI          map[string]string `json:"ui"`
+	Presets     map[string]string `json:"presets"`
 	Weapons     WeaponsLocale
 	Tools       ToolsLocale
 	Consumables ConsumablesLocale

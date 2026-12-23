@@ -129,8 +129,19 @@ func (t *Translator) consumables(lang string, c consumables.Set) []LocalizedCons
 	return translatedConsumables
 }
 
+func (t *Translator) meta(lang string, m loadout2.Meta) LocalizedMeta {
+	return LocalizedMeta{
+		Type: t.UI(lang, m.Type),
+		Name: t.Presets(lang, m.Name),
+	}
+}
+
 func (t *Translator) UI(lang, key string) string {
 	return t.lookup(lang, func(l Locale) map[string]string { return l.UI }, key)
+}
+
+func (t *Translator) Presets(lang, key string) string {
+	return t.lookup(lang, func(l Locale) map[string]string { return l.Presets }, key)
 }
 
 func (t *Translator) Translate(l loadout2.Loadout, lang string) LocalizedLoadout {
@@ -139,6 +150,7 @@ func (t *Translator) Translate(l loadout2.Loadout, lang string) LocalizedLoadout
 		Primary:     t.gun(lang, l.Weapons.Guns[0]),
 		Tools:       t.tools(lang, l.Tools),
 		Consumables: t.consumables(lang, l.Consumables),
+		Meta:        t.meta(lang, l.Meta),
 	}
 	if len(l.Weapons.Guns) > 1 {
 		localized.Secondary = t.gun(lang, l.Weapons.Guns[1])

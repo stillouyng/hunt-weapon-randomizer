@@ -17,6 +17,8 @@ const (
 	MessageNeededKnifeButton   MessageText = "needed_knife_button"
 	MessageNeededAidButton     MessageText = "needed_aid_button"
 	MessageBackButton          MessageText = "back_button"
+	MessagePresetType          MessageText = "preset_type"
+	MessagePresetName          MessageText = "preset_name"
 )
 
 // MessageTextsList
