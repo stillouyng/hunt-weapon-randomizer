@@ -33,18 +33,21 @@ func NewDrillingFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "drilling"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "drilling_shorty",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "drilling"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "drilling_hatchet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "drilling"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 	}
 }

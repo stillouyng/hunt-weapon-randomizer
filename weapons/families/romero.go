@@ -25,30 +25,35 @@ func NewRomeroFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "romero_77"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "romero_77_alamo",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "romero_77"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "romero_77_shorty",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "romero_77"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "romero_77_hatchet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "romero_77"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "romero_77_talon",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "romero_77"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 	}
 }

@@ -25,12 +25,14 @@ func NewMarathonFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "marathon"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "marathon_swift",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "marathon"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 	}
 }

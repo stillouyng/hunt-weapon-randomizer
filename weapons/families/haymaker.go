@@ -33,6 +33,7 @@ func NewHaymakerFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "haymaker"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 	}
 }

@@ -9,11 +9,22 @@ type Family struct {
 	ID string
 }
 
+type MetaType string
+
+const (
+	TypeNormal   MetaType = "normal"
+	TypeSilencer MetaType = "silencer"
+	TypeSniper   MetaType = "sniper"
+	TypeMelee    MetaType = "melee"
+	TypeShotgun  MetaType = "shotgun"
+)
+
 type Gun struct {
 	ID     string
 	Ammo   []AmmoGroup
 	Family Family
 	Slots  int
+	Meta   []MetaType
 }
 
 type WeaponCatalog struct {

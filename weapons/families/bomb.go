@@ -26,12 +26,14 @@ func NewBombFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "bomb"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeMelee},
 		},
 		{
 			ID:     "bomb_lance",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "bomb"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeMelee},
 		},
 	}
 }

@@ -34,24 +34,28 @@ func NewLeMatFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lemat"},
 			Slots:  1,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "lemat_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lemat"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "lemat_carbine",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lemat"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "lemat_carbine_marksman",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lemat"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 	}
 }

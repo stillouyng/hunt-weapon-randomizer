@@ -24,24 +24,28 @@ func NewUppercutFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "uppercut"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "uppercut_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "uppercut"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "uppercut_precision",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "uppercut"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "uppercut_deadeye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "uppercut"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal, weapons.TypeSniper},
 		},
 	}
 }

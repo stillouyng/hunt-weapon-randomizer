@@ -25,7 +25,7 @@ type Loadout struct {
 func GenerateLoadout(cw weapons.WeaponCatalog, ct tools.ToolCatalog, cc consumables.ConsumableCatalog, config bot_types.UserGenerationConfig, logger *slog.Logger, rng *rand.Rand) Loadout {
 	rnd := rng.Float32()
 	if rnd > 0.9 {
-		presets := CollectPresets()
+		presets := CollectPresets(cw, config, rng)
 		preset := presets.Presets[rng.Intn(len(presets.Presets))]
 		return Loadout{
 			Weapons:     preset.Loadout.Weapons,

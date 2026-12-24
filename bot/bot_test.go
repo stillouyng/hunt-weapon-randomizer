@@ -157,13 +157,17 @@ func TestFormatLoadout(t *testing.T) {
 
 	got := formatLoadout(tr, "en", loadout)
 
-	want := formatGun(tr.UI("en", "primary"), loadout.Primary) +
-		"\n" +
-		formatGun(tr.UI("en", "secondary"), loadout.Secondary) +
-		"\n" +
-		formatTools(tr.UI("en", "tools"), loadout.Tools) +
-		"\n" +
-		formatConsumables(tr.UI("en", "consumables"), loadout.Consumables)
+	want := formatTitle(
+		tr.UI("en", string(MessagePresetType)),
+		tr.UI("en", string(MessagePresetName)),
+		loadout.Meta,
+	) + "\n" + formatGun(
+		tr.UI("en", string(MessagePrimary)), loadout.Primary,
+	) + "\n" + formatGun(
+		tr.UI("en", string(MessageSecondary)), loadout.Secondary,
+	) + "\n" + formatTools(tr.UI("en", string(MessageTools)), loadout.Tools) + "\n" + formatConsumables(
+		tr.UI("en", string(MessageConsumables)), loadout.Consumables,
+	)
 
 	if got != want {
 		t.Errorf("formatLoadout() = %q, want %q", got, want)

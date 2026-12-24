@@ -21,8 +21,14 @@ func RandomWeaponType(c weapons.WeaponCatalog, rng *rand.Rand) weapons.Gun {
 	return c.Guns[rng.Intn(len(c.Guns))]
 }
 
-func RandomGunByMeta(c weapons.WeaponCatalog, slotsLeft int64, rng *rand.Rand) weapons.Gun {
-	return weapons.Gun{}
+func RandomGunByMeta(c weapons.WeaponCatalog, slotsLeft int, metaType weapons.MetaType, rng *rand.Rand) weapons.Gun {
+	var filteredWeapons []weapons.Gun
+	for _, g := range c.Guns {
+		if slices.Contains(g.Meta, metaType) && g.Slots <= slotsLeft {
+			filteredWeapons = append(filteredWeapons, g)
+		}
+	}
+	return filteredWeapons[rng.Intn(len(filteredWeapons))]
 }
 
 func RandomAmmo(g weapons.AmmoGroup, rng *rand.Rand) weapons.AmmoType {
@@ -40,17 +46,6 @@ func RandomGunAmmo(g weapons.Gun, rng *rand.Rand) []weapons.AmmoPick {
 	}
 
 	return ammo
-}
-
-func convertToolToToolPick(t tools.Item) tools.ToolPick {
-	categories := make([]string, 0, len(t.Categories))
-	for _, cat := range t.Categories {
-		categories = append(categories, cat.ID)
-	}
-	return tools.ToolPick{
-		ID:         t.ID,
-		Categories: categories,
-	}
 }
 
 func RandomTool(t tools.ToolCatalog, rng *rand.Rand) tools.ToolPick {

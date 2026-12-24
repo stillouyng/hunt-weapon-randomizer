@@ -26,36 +26,42 @@ func NewCentennialFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "centennial"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "centennial_shorty",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "centennial"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "centennial_sniper",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "centennial"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 		{
 			ID:     "centennial_shorty_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "centennial"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeSilencer},
 		},
 		{
 			ID:     "centennial_trauma",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "centennial"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "centennial_pointman",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "centennial"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 	}
 }

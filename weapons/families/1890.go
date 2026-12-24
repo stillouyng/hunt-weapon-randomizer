@@ -24,6 +24,7 @@ func New1890Family() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "1890_cavalry"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 	}
 }

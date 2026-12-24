@@ -24,36 +24,42 @@ func NewOfficerFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "officer"},
 			Slots:  1,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "officer_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "officer"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "officer_brawler",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "officer"},
 			Slots:  1,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "officer_brawler_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "officer"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "officer_carbine",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "officer"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "officer_carbine_deadeye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "officer"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 	}
 }

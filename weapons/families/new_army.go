@@ -23,24 +23,28 @@ func NewNewArmyFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "new_army"},
 			Slots:  1,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "new_army_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "new_army"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "new_army_swift",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "new_army"},
 			Slots:  1,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "new_army_swift_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "new_army"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 	}
 }

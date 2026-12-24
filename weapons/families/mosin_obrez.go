@@ -24,30 +24,35 @@ func NewMosinObrezFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_obrez"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "mosin_obrez_mace",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_obrez"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "mosin_obrez_extended",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_obrez"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "mosin_obrez_match",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_obrez"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "mosin_obrez_sharpeye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_obrez"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 	}
 }

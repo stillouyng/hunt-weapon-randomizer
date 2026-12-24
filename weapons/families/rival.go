@@ -26,24 +26,28 @@ func NewRivalFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "rival_78"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "rival_78_shorty",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "rival_78"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "rival_78_trauma",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "rival_78"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "rival_78_mace",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "rival_78"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 	}
 }

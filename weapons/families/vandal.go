@@ -27,18 +27,21 @@ func NewVandalFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vandal_73c"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "vandal_73c_striker",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vandal_73c"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "vandal_73c_bullseye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vandal_73c"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 	}
 }

@@ -26,12 +26,14 @@ func NewTerminusFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "terminus"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "terminus_shorty",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "terminus"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 	}
 }

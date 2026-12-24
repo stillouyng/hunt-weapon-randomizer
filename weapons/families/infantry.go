@@ -27,18 +27,21 @@ func NewInfantryFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "infantry_73l"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "infantry_73l_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "infantry_73l"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "infantry_73l_sniper",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "infantry_73l"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 	}
 }

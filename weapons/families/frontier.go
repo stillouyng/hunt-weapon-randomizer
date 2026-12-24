@@ -27,18 +27,21 @@ func NewFrontierFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "frontier_73c"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "frontier_73c_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "frontier_73c"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSilencer},
 		},
 		{
 			ID:     "frontier_73c_marksman",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "frontier_73c"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 	}
 }

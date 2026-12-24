@@ -26,18 +26,21 @@ func NewBurgessFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "burgess"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "burgess_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "burgess"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "burgess_trauma",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "burgess"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 	}
 }

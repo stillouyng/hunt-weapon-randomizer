@@ -24,6 +24,7 @@ func NewChuKoNuFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "chu_ko_nu"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeSilencer},
 		},
 	}
 }

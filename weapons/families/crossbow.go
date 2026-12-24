@@ -25,12 +25,14 @@ func NewCrossbowFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "crossbow"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeSilencer},
 		},
 		{
 			ID:     "crossbow_deadeye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "crossbow"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeSniper, weapons.TypeSilencer},
 		},
 	}
 }

@@ -24,18 +24,21 @@ func New1865Family() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "1865_carbine"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "1865_carbine_aperture",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "1865_carbine"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSniper, weapons.TypeNormal},
 		},
 		{
 			ID:     "1865_carbine_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "1865_carbine"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSilencer},
 		},
 	}
 }

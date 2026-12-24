@@ -25,18 +25,21 @@ func NewSpecterFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "specter_1882"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "specter_1882_shorty",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "specter_1882"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "specter_1882_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "specter_1882"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 	}
 }

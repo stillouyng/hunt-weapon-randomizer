@@ -19,41 +19,48 @@ func NewNagantFamily() []weapons.Gun {
 		},
 	}
 
-	return []weapons.Gun{{
-		ID:     "nagant_m1895",
-		Ammo:   ammoGroup,
-		Family: weapons.Family{ID: "nagant_m1895"},
-		Slots:  1,
-	},
+	return []weapons.Gun{
+		{
+			ID:     "nagant_m1895",
+			Ammo:   ammoGroup,
+			Family: weapons.Family{ID: "nagant_m1895"},
+			Slots:  1,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
+		},
 		{
 			ID:     "nagant_m1895_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "nagant_m1895"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "nagant_m1895_precision",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "nagant_m1895"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "nagant_m1895_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "nagant_m1895"},
 			Slots:  1,
+			Meta:   []weapons.MetaType{weapons.TypeSilencer},
 		},
 		{
 			ID:     "nagant_m1895_silencer_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "nagant_m1895"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeSilencer},
 		},
 		{
 			ID:     "nagant_m1895_deadeye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "nagant_m1895"},
 			Slots:  2,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 	}
 }

@@ -25,6 +25,7 @@ func NewBowFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "hunting_bow"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 	}
 }

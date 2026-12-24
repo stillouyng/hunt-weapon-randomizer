@@ -1,10 +1,13 @@
 package loadout
 
 import (
+	"hunt-showdown/bot_types"
 	"hunt-showdown/consumables"
+	"hunt-showdown/randomizer"
 	"hunt-showdown/tools"
 	"hunt-showdown/utils"
 	"hunt-showdown/weapons"
+	"math/rand"
 )
 
 type Preset struct {
@@ -17,7 +20,17 @@ type Presets struct {
 	Presets []Preset
 }
 
-func CollectPresets() Presets {
+func CollectPresets(c weapons.WeaponCatalog, config bot_types.UserGenerationConfig, rng *rand.Rand) Presets {
+	// Todo: Take that trash outta here
+	var trapperSlotsLeft int
+	if config.Quartermaster {
+		trapperSlotsLeft = 6
+	} else {
+		trapperSlotsLeft = 5
+	}
+	trapperPrimary := randomizer.RandomGunByMeta(c, trapperSlotsLeft, weapons.TypeSilencer, rng)
+	trapperSlotsLeft = trapperSlotsLeft - trapperPrimary.Slots
+	trapperSecondary := randomizer.RandomGunByMeta(c, trapperSlotsLeft, weapons.TypeMelee, rng)
 	return Presets{
 		Presets: []Preset{
 			{
@@ -26,24 +39,8 @@ func CollectPresets() Presets {
 				Loadout: Loadout{
 					Weapons: weapons.Set{
 						Guns: []weapons.GunPick{
-							// We need here a meta for guns prolly. Like `RandomGunByMeta(..., map[string]string{"Gun": "silencer", "ammo": "silenced"}.
-							// But that means i have to update all gun families... Do i have a better solution? What's a chance of getting two melee then?
-							// But it won't be a pain in the ass later, when new guns came out.
-							// Should i refactor all guns to Catalog{ Guns: []Gun{ID string, Family Family{ID string}, Slots int, Meta Meta{Type string}}.
-							// Smells like shit, but it could make the types match each other, huh.
-							// But there a lot of unnecessary work, it seems like that.
-							// But py script could help me!
-							// But i don't wanna create it.
-							// We can do it later, what do you think, we're fine already. It's working, right?
-							// Take a new branch and create your changes - it's gonna be just fine. Yea, that's a deal.
-							// And moreover, because there's no more Families - it's gonna work much faster and more logical, haha.
-							// Yeah, i think that's the solution i was lookin for, huh
-							// Cool, so the plan is:
-							// 1. Rewrite all the guns to Gun{ID string, Family Family{ID string}, Slots int, Meta Meta{Type string}}.
-							// 2. Rewrite all the tests/generation/random method which are working with it.
-							// 3. Drink some beer.
-							utils.GetGunByID("cavalry_saber"),
-							utils.GetGunByID("vetterli_71_silencer"),
+							randomizer.ConvertGunToGunPick(trapperPrimary, rng),
+							randomizer.ConvertGunToGunPick(trapperSecondary, rng),
 						},
 					},
 					Tools: tools.Set{

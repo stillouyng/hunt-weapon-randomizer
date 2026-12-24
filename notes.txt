@@ -2,6 +2,7 @@
 Completed: Implement the quartermaster trait.
 Completed: Implement the ability to avoid the knife/first_aid_kit necessity generation.
 Completed: Fill & implement the presets choosing.
-TODO: Add meta to weapons.
+Completed: Add meta to weapons.
+TODO: Implement more presets and fix that trash that's coming with it.
 TODO: Merge the tools&consumables.
 TODO: Some kind of history?

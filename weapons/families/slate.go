@@ -24,12 +24,14 @@ func NewSlateFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "slate"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 		{
 			ID:     "slate_riposte",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "slate"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeShotgun},
 		},
 	}
 }

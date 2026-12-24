@@ -26,36 +26,42 @@ func NewVetterliFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "vetterli_71_deadeye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "vetterli_71_marksman",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSniper},
 		},
 		{
 			ID:     "vetterli_71_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 		{
 			ID:     "vetterli_71_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  3,
+			Meta:   []weapons.MetaType{weapons.TypeSilencer},
 		},
 		{
 			ID:     "vetterli_71_cyclone",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "vetterli_71"},
 			Slots:  4,
+			Meta:   []weapons.MetaType{weapons.TypeNormal},
 		},
 	}
 }
