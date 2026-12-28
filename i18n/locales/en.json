@@ -24,7 +24,11 @@
   },
   "presets": {
     "chaos": "Full Chaos",
-    "trapper": "Trapper"
+    "trapper": "Trapper",
+    "sniper": "Sniper",
+    "ghost": "Ghost",
+    "shotgun": "Shotgun",
+    "melee": "Melee"
   },
   "weapons": {
     "families": {

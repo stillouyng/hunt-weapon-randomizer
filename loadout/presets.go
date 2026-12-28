@@ -3,9 +3,8 @@ package loadout
 import (
 	"hunt-showdown/bot_types"
 	"hunt-showdown/consumables"
-	"hunt-showdown/randomizer"
 	"hunt-showdown/tools"
-	"hunt-showdown/utils"
+	gutils "hunt-showdown/utils"
 	"hunt-showdown/weapons"
 	"math/rand"
 )
@@ -21,42 +20,124 @@ type Presets struct {
 }
 
 func CollectPresets(c weapons.WeaponCatalog, config bot_types.UserGenerationConfig, rng *rand.Rand) Presets {
-	// Todo: Take that trash outta here
-	var trapperSlotsLeft int
-	if config.Quartermaster {
-		trapperSlotsLeft = 6
-	} else {
-		trapperSlotsLeft = 5
-	}
-	trapperPrimary := randomizer.RandomGunByMeta(c, trapperSlotsLeft, weapons.TypeSilencer, rng)
-	trapperSlotsLeft = trapperSlotsLeft - trapperPrimary.Slots
-	trapperSecondary := randomizer.RandomGunByMeta(c, trapperSlotsLeft, weapons.TypeMelee, rng)
 	return Presets{
 		Presets: []Preset{
 			{
 				ID:     "trapper",
-				Chance: 0.6,
+				Chance: 0.6, // Todo: make that work!
 				Loadout: Loadout{
-					Weapons: weapons.Set{
-						Guns: []weapons.GunPick{
-							randomizer.ConvertGunToGunPick(trapperPrimary, rng),
-							randomizer.ConvertGunToGunPick(trapperSecondary, rng),
-						},
-					},
+					Weapons: generateGunSet(c, weapons.TypeSilencer, weapons.TypeMelee, config.Quartermaster, rng),
 					Tools: tools.Set{
 						Tools: []tools.ToolPick{
-							utils.GetToolByID("alert_trip_mine"),
-							utils.GetToolByID("bear_trap"),
-							utils.GetToolByID("concertina_trip_mine"),
-							utils.GetToolByID("poison_trip_mine"),
+							gutils.GetToolByID("alert_trip_mine"),
+							gutils.GetToolByID("bear_trap"),
+							gutils.GetToolByID("concertina_trip_mine"),
+							gutils.GetToolByID("poison_trip_mine"),
 						},
 					},
 					Consumables: consumables.Set{
 						Consumables: []consumables.ConsumablePick{
-							utils.GetConsumableByID("dark_dynamite_satchel"),
-							utils.GetConsumableByID("vitality_shot"),
-							utils.GetConsumableByID("vitality_shot"),
-							utils.GetConsumableByID("regeneration_shot"),
+							gutils.GetConsumableByID("dark_dynamite_satchel"),
+							gutils.GetConsumableByID("vitality_shot"),
+							gutils.GetConsumableByID("vitality_shot"),
+							gutils.GetConsumableByID("regeneration_shot"),
+						},
+					},
+				},
+			},
+			{
+				ID:     "sniper",
+				Chance: 0.5,
+				Loadout: Loadout{
+					Weapons: generateGunSet(c, weapons.TypeSniper, weapons.TypeSilencer, config.Quartermaster, rng),
+					Tools: tools.Set{
+						Tools: []tools.ToolPick{
+							gutils.GetToolByID("first_aid_kit"),
+							gutils.GetToolByID("throwing_knife"),
+							gutils.GetToolByID("alert_trip_mine"),
+							gutils.GetToolByID("flare_pistol"),
+						},
+					},
+					Consumables: consumables.Set{
+						Consumables: []consumables.ConsumablePick{
+							gutils.GetConsumableByID("the_hanged_man"),
+							gutils.GetConsumableByID("the_empress"),
+							gutils.GetConsumableByID("stamina_shot"),
+							gutils.GetConsumableByID("dark_dynamite_satchel"),
+						},
+					},
+				},
+			},
+			{
+				ID:     "ghost",
+				Chance: 0.2,
+				Loadout: Loadout{
+					Weapons: generateGunSet(c, weapons.TypeSilencer, weapons.TypeSilencer, config.Quartermaster, rng),
+					Tools: tools.Set{
+						Tools: []tools.ToolPick{
+							gutils.GetToolByID("first_aid_kit"),
+							gutils.GetToolByID("throwing_axe"),
+							gutils.GetToolByID("flare_pistol"),
+							gutils.GetToolByID("vitality_shot"),
+						},
+					},
+					Consumables: consumables.Set{
+						Consumables: []consumables.ConsumablePick{
+							gutils.GetConsumableByID("regeneration_shot"),
+							gutils.GetConsumableByID("regeneration_shot"),
+							gutils.GetConsumableByID("vitality_shot"),
+							gutils.GetConsumableByID("stamina_shot"),
+						},
+					},
+				},
+			},
+			{
+				ID:     "shotgun",
+				Chance: 0.2,
+				Loadout: Loadout{
+					Weapons: generateGunSet(c, weapons.TypeShotgun, weapons.TypeNormal, config.Quartermaster, rng),
+					Tools: tools.Set{
+						Tools: []tools.ToolPick{
+							gutils.GetToolByID("knuckle_knife"),
+							gutils.GetToolByID("first_aid_kit"),
+							gutils.GetToolByID("long_derringer"),
+							gutils.GetToolByID("fusee"),
+						},
+					},
+					Consumables: consumables.Set{
+						Consumables: []consumables.ConsumablePick{
+							gutils.GetConsumableByID("vitality_shot"),
+							gutils.GetConsumableByID("regeneration_shot"),
+							gutils.GetConsumableByID("vitality_shot"),
+							gutils.GetConsumableByID("frag_bomb"),
+						},
+					},
+				},
+			},
+			{
+				ID:     "melee",
+				Chance: 0.1,
+				Loadout: Loadout{
+					Weapons: weapons.Set{
+						Guns: []weapons.GunPick{
+							gutils.GetGunByID("bomb_lance"),
+							gutils.GetGunByID("uppercut"),
+						},
+					},
+					Tools: tools.Set{
+						Tools: []tools.ToolPick{
+							gutils.GetToolByID("throwing_knife"),
+							gutils.GetToolByID("first_aid_kit"),
+							gutils.GetToolByID("fusee"),
+							gutils.GetToolByID("blank_fire_decoy"),
+						},
+					},
+					Consumables: consumables.Set{
+						Consumables: []consumables.ConsumablePick{
+							gutils.GetConsumableByID("vitality_shot"),
+							gutils.GetConsumableByID("regeneration_shot"),
+							gutils.GetConsumableByID("stamina_shot"),
+							gutils.GetConsumableByID("dynamite"),
 						},
 					},
 				},
