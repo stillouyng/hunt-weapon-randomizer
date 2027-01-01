@@ -24,7 +24,7 @@ func CollectPresets(c weapons.WeaponCatalog, config bot_types.UserGenerationConf
 		Presets: []Preset{
 			{
 				ID:     "trapper",
-				Chance: 0.6, // Todo: make that work!
+				Chance: 0.6,
 				Loadout: Loadout{
 					Weapons: generateGunSet(c, weapons.TypeSilencer, weapons.TypeMelee, config.Quartermaster, rng),
 					Tools: tools.Set{
@@ -78,7 +78,7 @@ func CollectPresets(c weapons.WeaponCatalog, config bot_types.UserGenerationConf
 							gutils.GetToolByID("first_aid_kit"),
 							gutils.GetToolByID("throwing_axe"),
 							gutils.GetToolByID("flare_pistol"),
-							gutils.GetToolByID("vitality_shot"),
+							gutils.GetToolByID("choke_bomb"),
 						},
 					},
 					Consumables: consumables.Set{
