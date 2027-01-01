@@ -21,12 +21,15 @@ func RandomWeaponType(c weapons.WeaponCatalog, rng *rand.Rand) weapons.Gun {
 	return c.Guns[rng.Intn(len(c.Guns))]
 }
 
-func RandomGunByMeta(c weapons.WeaponCatalog, slotsLeft int, metaType weapons.MetaType, rng *rand.Rand) weapons.Gun {
+func RandomGunByTag(c weapons.WeaponCatalog, slotsLeft int, tags []weapons.GunTag, matchTag TagMatch, rng *rand.Rand) weapons.Gun {
 	var filteredWeapons []weapons.Gun
 	for _, g := range c.Guns {
-		if slices.Contains(g.Meta, metaType) && g.Slots <= slotsLeft {
+		if matchTag(tags, g.Tags) && g.Slots <= slotsLeft {
 			filteredWeapons = append(filteredWeapons, g)
 		}
+	}
+	if len(filteredWeapons) == 0 {
+		return weapons.Gun{}
 	}
 	return filteredWeapons[rng.Intn(len(filteredWeapons))]
 }

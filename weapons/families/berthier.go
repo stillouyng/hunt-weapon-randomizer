@@ -24,28 +24,28 @@ func NewBerthierFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "berthier_1892"},
 			Slots:  3,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "berthier_1892_riposte",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "berthier_1892"},
 			Slots:  3,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "berthier_1892_deadeye",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "berthier_1892"},
 			Slots:  3,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal, weapons.Scope50m},
 		},
 		{
 			ID:     "berthier_1992_marksman",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "berthier_1892"},
 			Slots:  3,
-			Meta:   []weapons.MetaType{weapons.TypeSniper},
+			Tags:   []weapons.GunTag{weapons.Scope100m},
 		},
 	}
 }

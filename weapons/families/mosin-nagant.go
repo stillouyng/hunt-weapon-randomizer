@@ -24,28 +24,28 @@ func NewMosinNagantFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_nagant"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "mosin_nagant_bayonet",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_nagant"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "mosin_nagant_sniper",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_nagant"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeSniper},
+			Tags:   []weapons.GunTag{weapons.Scope200m},
 		},
 		{
 			ID:     "mosin_nagant_avtomat",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "mosin_nagant"},
 			Slots:  5,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 	}
 }

@@ -24,28 +24,28 @@ func NewRangerFamily() []weapons.Gun {
 		Ammo:   ammoGroup,
 		Family: weapons.Family{ID: "ranger_73"},
 		Slots:  4,
-		Meta:   []weapons.MetaType{weapons.TypeNormal},
+		Tags:   []weapons.GunTag{weapons.Normal},
 	},
 		{
 			ID:     "ranger_73_aperture",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "ranger_73"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeNormal, weapons.TypeSniper},
+			Tags:   []weapons.GunTag{weapons.ScopeFlexible},
 		},
 		{
 			ID:     "ranger_73_talon",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "ranger_73"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "ranger_73_swift",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "ranger_73"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 	}
 }

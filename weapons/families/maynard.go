@@ -24,14 +24,14 @@ func NewMaynardFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "maynard_sniper"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeSniper},
+			Tags:   []weapons.GunTag{weapons.Scope200m},
 		},
 		{
 			ID:     "maynard_sniper_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "maynard_sniper"},
 			Slots:  5,
-			Meta:   []weapons.MetaType{weapons.TypeSniper, weapons.TypeSilencer},
+			Tags:   []weapons.GunTag{weapons.Scope200m, weapons.Silencer},
 		},
 	}
 }

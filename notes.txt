@@ -6,4 +6,5 @@ Completed: Add meta to weapons.
 Completed: Implement more presets and fix that trash that's coming with it.
 TODO: Merge the tools&consumables.
 TODO: Some kind of history?
-TODO: Complete the Gun Tags.
+Completed: Complete the Gun Tags.
+TODO: Fix the () if the gun is empty.

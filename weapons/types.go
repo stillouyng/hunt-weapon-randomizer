@@ -9,14 +9,18 @@ type Family struct {
 	ID string
 }
 
-type MetaType string
+type GunTag string
 
 const (
-	TypeNormal   MetaType = "normal"
-	TypeSilencer MetaType = "silencer"
-	TypeSniper   MetaType = "sniper"
-	TypeMelee    MetaType = "melee"
-	TypeShotgun  MetaType = "shotgun"
+	Normal        GunTag = "normal"
+	Silencer      GunTag = "silencer"
+	Melee         GunTag = "melee"
+	Shotgun       GunTag = "shotgun"
+	Experimental  GunTag = "experimental"
+	Scope50m      GunTag = "scope_50m"      // Dead Eye
+	Scope100m     GunTag = "scope_100m"     // Marksman
+	Scope200m     GunTag = "scope_200m"     // Sniper
+	ScopeFlexible GunTag = "scope_flexible" // Aperture
 )
 
 type Gun struct {
@@ -24,7 +28,7 @@ type Gun struct {
 	Ammo   []AmmoGroup
 	Family Family
 	Slots  int
-	Meta   []MetaType
+	Tags   []GunTag
 }
 
 type WeaponCatalog struct {

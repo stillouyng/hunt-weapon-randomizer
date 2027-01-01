@@ -25,14 +25,14 @@ func NewAutoFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "auto_5"},
 			Slots:  5,
-			Meta:   []weapons.MetaType{weapons.TypeShotgun},
+			Tags:   []weapons.GunTag{weapons.Shotgun},
 		},
 		{
 			ID:     "auto_4",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "auto_5"},
 			Slots:  3,
-			Meta:   []weapons.MetaType{weapons.TypeShotgun},
+			Tags:   []weapons.GunTag{weapons.Shotgun},
 		},
 	}
 }

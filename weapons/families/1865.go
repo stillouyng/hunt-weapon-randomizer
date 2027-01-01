@@ -24,21 +24,21 @@ func New1865Family() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "1865_carbine"},
 			Slots:  3,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "1865_carbine_aperture",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "1865_carbine"},
 			Slots:  3,
-			Meta:   []weapons.MetaType{weapons.TypeSniper, weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.ScopeFlexible, weapons.Normal},
 		},
 		{
 			ID:     "1865_carbine_silencer",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "1865_carbine"},
 			Slots:  3,
-			Meta:   []weapons.MetaType{weapons.TypeSilencer},
+			Tags:   []weapons.GunTag{weapons.Silencer},
 		},
 	}
 }

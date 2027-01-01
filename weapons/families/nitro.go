@@ -24,7 +24,7 @@ func NewNitroFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "nitro_express"},
 			Slots:  5,
-			Meta:   []weapons.MetaType{weapons.TypeNormal, weapons.TypeSniper},
+			Tags:   []weapons.GunTag{weapons.Experimental, weapons.ScopeFlexible},
 		},
 	}
 }

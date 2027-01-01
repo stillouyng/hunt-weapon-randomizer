@@ -3,6 +3,7 @@ package loadout
 import (
 	"hunt-showdown/bot_types"
 	"hunt-showdown/consumables"
+	"hunt-showdown/randomizer"
 	"hunt-showdown/tools"
 	gutils "hunt-showdown/utils"
 	"hunt-showdown/weapons"
@@ -26,7 +27,7 @@ func CollectPresets(c weapons.WeaponCatalog, config bot_types.UserGenerationConf
 				ID:     "trapper",
 				Chance: 0.6,
 				Loadout: Loadout{
-					Weapons: generateGunSet(c, weapons.TypeSilencer, weapons.TypeMelee, config.Quartermaster, rng),
+					Weapons: generateGunSet(c, [][]weapons.GunTag{{weapons.Silencer}, {weapons.Melee}}, []randomizer.TagMatch{randomizer.HasAll, randomizer.HasAll}, config.Quartermaster, rng),
 					Tools: tools.Set{
 						Tools: []tools.ToolPick{
 							gutils.GetToolByID("alert_trip_mine"),
@@ -49,7 +50,7 @@ func CollectPresets(c weapons.WeaponCatalog, config bot_types.UserGenerationConf
 				ID:     "sniper",
 				Chance: 0.5,
 				Loadout: Loadout{
-					Weapons: generateGunSet(c, weapons.TypeSniper, weapons.TypeSilencer, config.Quartermaster, rng),
+					Weapons: generateGunSet(c, [][]weapons.GunTag{{weapons.Scope200m, weapons.Scope100m}, {weapons.Silencer}}, []randomizer.TagMatch{randomizer.HasAtLeastOne, randomizer.HasAll}, config.Quartermaster, rng),
 					Tools: tools.Set{
 						Tools: []tools.ToolPick{
 							gutils.GetToolByID("first_aid_kit"),
@@ -72,7 +73,7 @@ func CollectPresets(c weapons.WeaponCatalog, config bot_types.UserGenerationConf
 				ID:     "ghost",
 				Chance: 0.2,
 				Loadout: Loadout{
-					Weapons: generateGunSet(c, weapons.TypeSilencer, weapons.TypeSilencer, config.Quartermaster, rng),
+					Weapons: generateGunSet(c, [][]weapons.GunTag{{weapons.Silencer}, {weapons.Silencer}}, []randomizer.TagMatch{randomizer.HasAll, randomizer.HasAll}, config.Quartermaster, rng),
 					Tools: tools.Set{
 						Tools: []tools.ToolPick{
 							gutils.GetToolByID("first_aid_kit"),
@@ -95,7 +96,7 @@ func CollectPresets(c weapons.WeaponCatalog, config bot_types.UserGenerationConf
 				ID:     "shotgun",
 				Chance: 0.2,
 				Loadout: Loadout{
-					Weapons: generateGunSet(c, weapons.TypeShotgun, weapons.TypeNormal, config.Quartermaster, rng),
+					Weapons: generateGunSet(c, [][]weapons.GunTag{{weapons.Shotgun}, {weapons.Normal}}, []randomizer.TagMatch{randomizer.HasAll, randomizer.HasAll}, config.Quartermaster, rng),
 					Tools: tools.Set{
 						Tools: []tools.ToolPick{
 							gutils.GetToolByID("knuckle_knife"),

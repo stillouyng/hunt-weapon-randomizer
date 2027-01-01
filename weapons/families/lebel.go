@@ -24,28 +24,28 @@ func NewLebelFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lebel_1886"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "lebel_1886_aperture",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lebel_1886"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeNormal, weapons.TypeSniper},
+			Tags:   []weapons.GunTag{weapons.ScopeFlexible},
 		},
 		{
 			ID:     "lebel_1886_talon",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lebel_1886"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "lebel_1886_marksman",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lebel_1886"},
 			Slots:  4,
-			Meta:   []weapons.MetaType{weapons.TypeSniper},
+			Tags:   []weapons.GunTag{weapons.Scope100m},
 		},
 	}
 }

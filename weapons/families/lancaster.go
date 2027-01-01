@@ -24,28 +24,28 @@ func NewLancasterFamily() []weapons.Gun {
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lancaster"},
 			Slots:  1,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "lancaster_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lancaster"},
 			Slots:  2,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "lancaster_cleaver",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lancaster"},
 			Slots:  1,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 		{
 			ID:     "lancaster_cleaver_dual",
 			Ammo:   ammoGroup,
 			Family: weapons.Family{ID: "lancaster"},
 			Slots:  2,
-			Meta:   []weapons.MetaType{weapons.TypeNormal},
+			Tags:   []weapons.GunTag{weapons.Normal},
 		},
 	}
 }
