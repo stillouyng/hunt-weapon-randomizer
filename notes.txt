@@ -7,4 +7,5 @@ Completed: Implement more presets and fix that trash that's coming with it.
 TODO: Merge the tools&consumables.
 TODO: Some kind of history?
 Completed: Complete the Gun Tags.
-TODO: Fix the () if the gun is empty.
+Completed: Fix the () if the gun is empty.
+TODO: Move to SQL from list.

@@ -42,15 +42,17 @@ func formatConsumables(title string, t []i18n.LocalizedConsumable) string {
 }
 
 func formatLoadout(tr *i18n.Translator, lang string, l i18n.LocalizedLoadout) string {
-	return formatTitle(
-		tr.UI(lang, string(MessagePresetType)),
-		tr.UI(lang, string(MessagePresetName)),
-		l.Meta,
-	) + "\n" + formatGun(
-		tr.UI(lang, string(MessagePrimary)), l.Primary,
-	) + "\n" + formatGun(
-		tr.UI(lang, string(MessageSecondary)), l.Secondary,
-	) + "\n" + formatTools(tr.UI(lang, string(MessageTools)), l.Tools) + "\n" + formatConsumables(
+	msg := formatTitle(tr.UI(lang, string(MessagePresetType)), tr.UI(lang, string(MessagePresetName)), l.Meta) + "\n"
+	if l.Primary.Gun != "" {
+		msg = msg + formatGun(tr.UI(lang, string(MessagePrimary)), l.Primary) + "\n"
+	}
+	if l.Secondary.Gun != "" {
+		msg = msg + formatGun(tr.UI(lang, string(MessageSecondary)), l.Secondary) + "\n"
+	}
+	msg = msg + formatTools(
+		tr.UI(lang, string(MessageTools)), l.Tools,
+	) + "\n" + formatConsumables(
 		tr.UI(lang, string(MessageConsumables)), l.Consumables,
 	)
+	return msg
 }
