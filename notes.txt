@@ -9,3 +9,4 @@ TODO: Some kind of history?
 Completed: Complete the Gun Tags.
 Completed: Fix the () if the gun is empty.
 TODO: Move to SQL from list.
+TODO: Create a proper err handling.

@@ -12,7 +12,7 @@ import (
 	th "github.com/mymmrac/telego/telegohandler"
 )
 
-func Run(ctx context.Context, token string, tr *i18n.Translator, wc weapons.WeaponCatalog, tc tools.ToolCatalog, cc consumables.ConsumableCatalog, logger *slog.Logger) error {
+func Run(ctx context.Context, token string, tr *i18n.Translator, wc weapons.WeaponCatalog, tc tools.ToolCatalog, cc consumables.ConsumableCatalog, store *Store, logger *slog.Logger) error {
 	b, err := telego.NewBot(token)
 	if err != nil {
 		return err
@@ -28,7 +28,7 @@ func Run(ctx context.Context, token string, tr *i18n.Translator, wc weapons.Weap
 		return err
 	}
 
-	h := &Handlers{bot: b, tr: tr, users: NewMemoryStore(), wc: wc, tc: tc, cc: cc, logger: logger}
+	h := &Handlers{bot: b, tr: tr, users: store, wc: wc, tc: tc, cc: cc, logger: logger}
 
 	bh.Handle(h.Start, th.CommandEqual("start"))
 	bh.Handle(h.SetLang, th.CallbackDataPrefix("lang:"))
