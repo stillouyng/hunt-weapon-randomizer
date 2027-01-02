@@ -35,3 +35,6 @@ go.work.sum
 # Py Scripts
 scripts/
 # .vscode/
+
+# Database
+*.db
